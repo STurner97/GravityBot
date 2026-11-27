@@ -77,6 +77,7 @@ test('publishOrUpdatePin writes the pin state it is given, on an edit', async ()
 });
 
 test('a forced pin keeps the forced heading, a natural pin shows the count (O2)', () => {
-  assert.equal(buildPostPayload(message, 1, referenceText, 'forced').embeds[0].author.name, referenceText('pinboard.post.forcedHeading'));
+  assert.equal(buildPostPayload(message, 1, referenceText, 'forced').embeds[0].author.name, '📌 1 Pin (forced)');
+  assert.equal(buildPostPayload(message, 2, referenceText, 'forced').embeds[0].author.name, '📌 2 Pins (forced)');
   assert.equal(buildPostPayload(message, 1, referenceText, 'natural').embeds[0].author.name, '📌 1 Pin');
 });

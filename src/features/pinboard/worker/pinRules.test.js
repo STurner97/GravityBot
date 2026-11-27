@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decideReactionOutcome, decideDeletionOutcome } from './pinRules.js';
+import { decideReactionOutcome, decideDeletionOutcome, isPinEmoji, countPinReactions } from './pinRules.js';
 
 const THRESHOLD = 3;
 const rowOf = (pinState) => ({ message_id: '10', pinboard_message_id: '20', pin_state: pinState });
@@ -64,4 +64,21 @@ test('the pin post of a banned row deleted does nothing', () => {
 
 test('an id that matches neither column does nothing', () => {
   assert.equal(decideDeletionOutcome('99', rowOf('natural')), 'nothing');
+});
+
+test('isPinEmoji matches the configured emoji, and pushpin when the config is the character', () => {
+  assert.equal(isPinEmoji('📌', '📌'), true);
+  assert.equal(isPinEmoji('pushpin', '📌'), true);
+  assert.equal(isPinEmoji('👍', '📌'), false);
+  assert.equal(isPinEmoji('pushpin', '⭐'), false);
+  assert.equal(isPinEmoji('⭐', '⭐'), true);
+});
+
+test('countPinReactions reads the pin reaction count off a fetched message', () => {
+  const reaction = (name, count) => ({ emoji: { id: null, name }, count });
+  assert.equal(countPinReactions(undefined, '📌'), 0);
+  assert.equal(countPinReactions([], '📌'), 0);
+  assert.equal(countPinReactions([reaction('👍', 4)], '📌'), 0);
+  assert.equal(countPinReactions([reaction('📌', 2)], '📌'), 2);
+  assert.equal(countPinReactions([reaction('👍', 4), reaction('📌', 3)], '📌'), 3);
 });

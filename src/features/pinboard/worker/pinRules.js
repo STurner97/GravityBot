@@ -1,4 +1,4 @@
-import { PIN_STATE } from '../data.js';
+import { PIN_STATE, PINBOARD_EMOJI } from '../data.js';
 
 const NONE = { action: 'none' };
 
@@ -20,4 +20,17 @@ export function decideDeletionOutcome(deletedId, row) {
   if (row.pin_state === PIN_STATE.forced) return 'forget';
   if (row.pin_state === PIN_STATE.natural) return 'ban';
   return 'nothing';
+}
+
+// Discord names the pin emoji "pushpin" in some events and sends the character in others.
+export function isPinEmoji(emojiName, configEmoji) {
+  return emojiName === configEmoji ||
+    (emojiName === PINBOARD_EMOJI.discordName && configEmoji === PINBOARD_EMOJI.character);
+}
+
+// Discord's own count on a fetched message: it includes bots and the author, so it can read one
+// higher than the worker's count. The next reaction change corrects it.
+export function countPinReactions(reactions, configEmoji) {
+  const pinReaction = reactions?.find(reaction => isPinEmoji(reaction.emoji?.name, configEmoji));
+  return pinReaction?.count ?? 0;
 }

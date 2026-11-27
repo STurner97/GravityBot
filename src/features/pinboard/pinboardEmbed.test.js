@@ -30,8 +30,10 @@ test('the pin heading names the count', () => {
   assert.equal(text('pinboard.post.heading', { count: 3 }), '📌 3 Pins');
 });
 
-test('the forced pin heading', () => {
-  assert.equal(text('pinboard.post.forcedHeading'), '📌 1 Pin (forced)');
+test('the forced pin heading names the count', () => {
+  assert.equal(text('pinboard.post.forcedHeading', { count: 0 }), '📌 0 Pins (forced)');
+  assert.equal(text('pinboard.post.forcedHeading', { count: 1 }), '📌 1 Pin (forced)');
+  assert.equal(text('pinboard.post.forcedHeading', { count: 3 }), '📌 3 Pins (forced)');
 });
 
 test('the "Posted by" field', () => {
@@ -48,8 +50,9 @@ test('the pin embed equals what the code built before the move, for counts 0, 1 
   }
 });
 
-test('a forced pin has the forced heading', () => {
+test('a forced pin has the forced heading with its count', () => {
   assert.deepEqual(buildPinboardEmbed({ ...post, count: 1, forced: true }, text), embedAt('📌 1 Pin (forced)'));
+  assert.deepEqual(buildPinboardEmbed({ ...post, count: 3, forced: true }, text), embedAt('📌 3 Pins (forced)'));
 });
 
 test('an empty message gets a space, and an image is attached', () => {

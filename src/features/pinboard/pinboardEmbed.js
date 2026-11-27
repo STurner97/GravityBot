@@ -11,9 +11,7 @@ export function buildPinboardEmbed(
     ? Math.floor(createdAt.getTime() / 1000)
     : Math.floor(Date.now() / 1000);
 
-  const heading = forced
-    ? text('pinboard.post.forcedHeading')
-    : text('pinboard.post.heading', { count });
+  const heading = text(forced ? 'pinboard.post.forcedHeading' : 'pinboard.post.heading', { count });
 
   const embed = {
     color: PINBOARD_EMBED_COLOR,

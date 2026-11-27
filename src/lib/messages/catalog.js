@@ -99,7 +99,7 @@ export const catalog = {
   'pinboard.forcepin.done': textMessage(['pinUrl']),
   'pinboard.forcepin.failed': textMessage(),
   'pinboard.post.heading': pluralMessage('count', [], { shownAs: 'embedAuthorName' }),
-  'pinboard.post.forcedHeading': textMessage([], { shownAs: 'embedAuthorName' }),
+  'pinboard.post.forcedHeading': pluralMessage('count', [], { shownAs: 'embedAuthorName' }),
   'pinboard.post.postedByName': textMessage([], { shownAs: 'embedFieldName' }),
   'pinboard.post.postedByValue': textMessage(['authorId', 'messageUrl'], { shownAs: 'embedFieldValue' }),
   'debug.missingSubcommand': textMessage(),

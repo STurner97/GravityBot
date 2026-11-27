@@ -338,7 +338,11 @@
         "one": "📌 {count} Pin",
         "other": "📌 {count} Pins"
       },
-      "forcedHeading": "📌 1 Pin (forced)",
+      "forcedHeading": {
+        "uses": "{count}",
+        "one": "📌 {count} Pin (forced)",
+        "other": "📌 {count} Pins (forced)"
+      },
       "postedByName": "Posted by",
       "postedByValue": {
         "uses": "{authorId} {messageUrl}",

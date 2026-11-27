@@ -1,9 +1,9 @@
 import { ChannelType } from 'discord.js';
 import { buildPinboardEmbed } from '../pinboardEmbed.js';
 import { messageText } from '../../../lib/messages/index.js';
+import { isPinEmoji } from './pinRules.js';
 import {
   PIN_STATE,
-  PINBOARD_EMOJI,
   listPinboardWhitelist,
   upsertPinboardPost,
   deletePinboardPost,
@@ -26,11 +26,7 @@ export async function ensureMessage(reaction) {
 export async function shouldProcessReaction(reaction, user, config) {
   const { emoji: configEmoji } = config;
 
-  const emojiMatches =
-    reaction.emoji.name === configEmoji ||
-    (reaction.emoji.name === PINBOARD_EMOJI.discordName && configEmoji === PINBOARD_EMOJI.character);
-
-  if (!emojiMatches) return false;
+  if (!isPinEmoji(reaction.emoji.name, configEmoji)) return false;
 
   const message = await ensureMessage(reaction);
 

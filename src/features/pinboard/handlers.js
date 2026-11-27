@@ -13,6 +13,7 @@ import { ephemeral } from '../../lib/response.js';
 import { isAdmin } from '../../lib/auth.js';
 import { messageText } from '../../lib/messages/index.js';
 import { formatWhitelist } from './formatWhitelist.js';
+import { countPinReactions } from './worker/pinRules.js';
 
 // The handlers are function declarations below, hoisted, so the map can name them directly.
 const SUBCOMMANDS = {
@@ -111,9 +112,10 @@ async function handleForcePin(subcommand) {
     );
     const gifUrl = gifEmbed?.image?.url || gifEmbed?.video?.url || gifEmbed?.thumbnail?.url;
 
+    const reactionCount = countPinReactions(message.reactions, config.emoji);
     const timestamp = message.timestamp ? new Date(message.timestamp) : new Date();
     const pinboardEmbed = buildPinboardEmbed({
-      count: 1,
+      count: reactionCount,
       forced: true,
       messageUrl: sourceMessageUrl,
       messageContent: message.content,
@@ -143,7 +145,7 @@ async function handleForcePin(subcommand) {
       sourceChannelId: channelId,
       pinboardMessageId: sentMessage.id,
       authorId: message.author.id,
-      reactionCount: 1,
+      reactionCount,
       pinState: PIN_STATE.forced,
     });
 
