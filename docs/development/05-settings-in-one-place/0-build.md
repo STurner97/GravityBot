@@ -1,7 +1,7 @@
 ---
 build: 05-settings-in-one-place
 phase: 4-review
-status: in-progress
+status: awaiting-signoff
 size: standard
 format: 2
 signed_off: 1-requirements, 2-design, 3-development

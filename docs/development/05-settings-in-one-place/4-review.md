@@ -1,7 +1,7 @@
 # Build 05 — Phase 4: Review
 
 <!-- pipeline:nav -->
-> **Build 05 — Message values in one place** · Phase 4 of 5 · in progress
+> **Build 05 — Message values in one place** · Phase 4 of 5 · awaiting sign-off
 > [← Development](3-development.md) · [State](0-build.md) · Publish → · [All builds](../README.md)
 <!-- /pipeline:nav -->
 
