@@ -11,6 +11,7 @@ the prose below the fence, not the table.
 | 1.2.0-alpha | alpha | [02](02-message-templates/0-build.md) | v1.2.0-alpha | published | 2026-11-04 |
 | 1.3.0-alpha | alpha | [03](03-remaining-wording/0-build.md) | v1.3.0-alpha | published | 2026-11-14 |
 | 1.4.0-alpha | alpha | [04](04-admin-checks-and-unpin/0-build.md) | v1.4.0-alpha | published | 2026-11-17 |
+| — | — | [05](05-settings-in-one-place/0-build.md) | — | not in a version yet | — |
 
 <!-- /pipeline:versions -->
 
