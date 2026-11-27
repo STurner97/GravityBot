@@ -1,7 +1,7 @@
 ---
 build: 05-settings-in-one-place
-phase: 3-development
-status: signed-off
+phase: 4-review
+status: in-progress
 size: standard
 format: 2
 signed_off: 1-requirements, 2-design, 3-development
@@ -10,8 +10,8 @@ blocked_on:
 accepted: 16c7aa19bf5d3628edb18c804012a008a8214edd
 version: 1.4.1-alpha
 stage: alpha
-gate: developer accepts the build: every Must accepted, tests passing, clean tree
-next: advance to 4-review
+gate: documents match reality, final acceptance passed, next steps written
+next: Developer runs FA1 (/balances, /beg) and says whether FA2 runs or is waived
 updated: 2026-11-27
 ---
 
@@ -25,7 +25,7 @@ The starting credits, the beg limit and the donate amounts move into one file,
 `src/features/betting/creditRules.js`, and everything that names them reads them from there,
 messages and the database setup script included. A forced pin's heading shows its real 📌 count,
 and `/pinboard forcepin` loses "(for testing)" from its description. The betting checks never
-run live in build 03 are run on throwaway predictions.
+run live in build 03 were planned here too, and waived by the developer (S2, now W9).
 
 ## Why it is this build
 
@@ -38,6 +38,10 @@ forcepin's description (W10), both small and both wording.
 - **2026-11-27** — design proposes Discord's reaction count at forcepin (P1, O1) and a new W8 for
   the donate button's unchecked amount (P3, O3). See [2-design.md](2-design.md).
 - **2026-11-27** — O1-O4 answered; the donate check became C2, a Could in this build, not W8.
+- **2026-11-27** — development accepted `16c7aa1`; the developer ran only checks with risk
+  (MC1, MC4), the rest waived. See [3-development.md](3-development.md).
+- **2026-11-27** — review: documents corrected, README and CLAUDE.md updated, I1-I3 found,
+  W8 and W9 added. See [4-review.md](4-review.md).
 
 ## Open questions
 

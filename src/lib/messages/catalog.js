@@ -12,8 +12,8 @@ export const pluralMessage = (countName, otherValues = [], { shownAs } = {}) => 
   shownAs,
 });
 
-// `values` are shared by the header and the empty text; `itemValues` belong to each item.
-// `emptyValues`, when given, are the values only the empty text may use, in place of `values`.
+// `values` belong to the header, and to the empty text unless `emptyValues` gives it its own;
+// `itemValues` belong to each item.
 export const listMessage = ({ itemValues, values = [], emptyValues = values }) => ({
   kind: 'list',
   itemValues,

@@ -62,6 +62,8 @@ W6, the betting checks never seen live, which use the values this build gathers.
 | W5 | A forcepin on a message already on the board posting a second copy (build 04's W11) | Build 06 |
 | W6 | Limiting who can take a pin down to `ADMIN_IDS`; deletions the worker missed (build 04's W3, W4) | Not planned, unchanged |
 | W7 | The two debug list limits (10 and 5) and the predictions page size (5) moving beside the others | A later build, if wanted. They show in no message |
+| W8 | A unit test of the donate refusal, with `handleDonateButton`'s data calls passed in (review I1) | Build 06, with W4 |
+| W9 | The build-03 betting checks, waived as S2: Next across a resolve, "too rich to beg", no winners, no refunds (review I2) | Run when a build next changes the code they cover |
 
 ## Decisions taken in this phase
 
@@ -92,3 +94,4 @@ W6, the betting checks never seen live, which use the values this build gathers.
 - **2026-11-27** — requirements drafted from build 04's candidates; W5 read as values in code.
 - **2026-11-27** — developer signed off requirements: M1-M4, S1-S3, C1 agreed as drafted. S3 kept, and who registers the commands (R5) is left to design.
 - **2026-11-27** — C2 added at design (P3): donate button checks its amount. Developer chose Could over W8.
+- **2026-11-27** — review: W8 (donate handler test) and W9 (S2's checks, still not run) added.

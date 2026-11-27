@@ -173,7 +173,7 @@ No table, column or row changes, and no migration is run.
 | M2 | `balances` gains `emptyValues: ['startingBalance']`; `messages.json` and the fixture write `{startingBalance}`; `handleBalances` passes `STARTING_BALANCE`; a wording test renders the old text exactly |
 | M3 | `forcedHeading` as a plural on `{count}`; `buildPinboardEmbed` passes the count; the worker's count flows through; `handleForcePin` uses `countPinReactions` (P1) |
 | M4 | The same values, read from a new place: existing betting and pinboard tests stay green unchanged, apart from the two wording-fixture shapes; no migration |
-| S1 | `pinboard/commands.js`: forcepin's description reads "Pin a message by hand, or bring back one taken down" (66 characters; Discord allows 100); the developer registers (O2) |
+| S1 | `pinboard/commands.js`: forcepin's description reads "Pin a message by hand, or bring back one taken down" (51 characters; Discord allows 100); the developer registers (O2) |
 | S2 | No code. Run during acceptance on throwaway predictions, below |
 | S3 | `migrate.js` reads the constant, so the two cannot differ in the source; a test reads `migrate.js` and fails if a balance default is written as a number (P2) |
 | C1 | The `/balances` description is built from `STARTING_BALANCE` |
@@ -183,7 +183,7 @@ No table, column or row changes, and no migration is run.
 
 | Feature | Requirements | Tests first | Accepted by |
 |---|---|---|---|
-| F1 — A forced pin shows its count | M3 | `pinRules.test.js`: `isPinEmoji` for 📌, `pushpin` and another emoji; `countPinReactions` with none, one match, a match among others. `pinboardEmbed.test.js` and pinboard `wording.test.js`: forced headings at 0, 1 and 3. `helpers.test.js`: a forced pin updated at 2 is "📌 2 Pins (forced)". `checkLengths` covers the new plural | The developer pushes. On a throwaway message in a whitelisted channel with one or two 📌 from other people, the developer runs `/pinboard forcepin`, which posts publicly in the pinboard channel. The heading shows that count. Another person's 📌, still below the threshold, updates it (MC1, MC2) |
+| F1 — A forced pin shows its count | M3 | `pinRules.test.js`: `isPinEmoji` for 📌, `pushpin` and another emoji; `countPinReactions` with none, one match, a match among others. `pinboardEmbed.test.js`: forced headings at 0, 1 and 3. `helpers.test.js`: a forced pin updated at 2 is "📌 2 Pins (forced)". `checkLengths` covers the new plural | The developer pushes. On a throwaway message in a whitelisted channel with one or two 📌 from other people, the developer runs `/pinboard forcepin`, which posts publicly in the pinboard channel. The heading shows that count. Another person's 📌, still below the threshold, updates it (MC1, MC2) |
 | F2 — Credit values in one place | M1, M2, M4, S3, C1, C2 | `creditRules.test.js`: each value a positive whole number, the donate amounts distinct; `isDonateAmount` true for 1, 50 and 100, false for 25, 0, -1 and `NaN`. Betting `wording.test.js`: `donate.invalidAmount`. `checkMessages.test.js`: a list's empty text may use `emptyValues` and its header may not. Betting `wording.test.js`: empty `balances` with `startingBalance: 1000` renders the old text. A `migrate.js` text test (S3). A test that the `/balances` description names `STARTING_BALANCE` (C1) | The developer reads `creditRules.js` and the search for the old literals. After a push, the developer runs `/balances` and `/beg` (MC3). The donate buttons need a balance of 10 or less, see MC3 |
 | F3 — Forcepin's description, and the betting checks never run live | S1, S2 | A test that forcepin's description no longer says "for testing" | The developer registers the commands (O2) and sees the new description in Discord (MC4). Then, on throwaway predictions: Next on `/predictions` across a resolve; "too rich to beg"; a resolve nobody won; a void with no bets (MC5) |
 
@@ -196,7 +196,8 @@ pushed, and the S2 checks, which need nothing built.
 
 The adapters stay thin: `handleForcePin` fetches and posts, `countPinReactions` and the heading
 hold the logic and are unit tested, and the worker's reaction handling is unchanged apart from
-the shared emoji match.
+the shared emoji match. At development the developer ran MC1 and MC4 and waived MC2, MC3 and
+MC5 as low risk; the results are in [3-development.md](3-development.md).
 
 | # | Check | Covers |
 |---|---|---|
@@ -263,6 +264,7 @@ All four answered by the developer on 2026-11-27.
 - **2026-11-27** — research R1-R5 with evidence; design drafted, F1 forced count first.
 - **2026-11-27** — push-back P1-P3, open questions O1-O4, version 1.4.1-alpha proposed.
 - **2026-11-27** — O1-O4 answered: Discord's count, developer registers via Heroku console, donate check as C2 in F2, 1.4.1-alpha.
+- **2026-11-27** — review: description length 51 not 66, forced heading test file, manual checks run and waived noted.
 
 ## Evidence
 

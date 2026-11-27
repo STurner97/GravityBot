@@ -50,6 +50,7 @@ GravityBot runs as two Heroku processes:
     └── features/
         ├── betting/
         │   ├── commands.js   # BETTING_COMMANDS array (slash command definitions)
+        │   ├── creditRules.js           # Starting balance, beg limit, donate amounts; no imports
         │   ├── handlers.js   # One function per slash command
         │   ├── modals.js     # Predict and bet modal submit handlers
         │   ├── resolveModal.js   # resolve_modal submit handler (isAdmin and data functions passed in by index.js)
@@ -80,7 +81,7 @@ GravityBot runs as two Heroku processes:
             ├── formatWhitelist.js # Pure: the whitelist_list reply
             ├── index.js      # Registers pinboard command handler
             └── worker/
-                ├── pinRules.js             # Pure: what a 📌 count or a deleted message does to a pin
+                ├── pinRules.js             # Pure: what a 📌 count or a deleted message does to a pin; matching and counting 📌
                 ├── helpers.js              # shouldProcessReaction, buildPostPayload, removeFromPinboard, etc.
                 ├── handleReactionChange.js # Orchestrates a single reaction event
                 ├── handleMessageDeleted.js # Applies a deleted message's outcome to each row it names
@@ -281,6 +282,8 @@ at the top of the file gives the basics. In full:
 - Text is one string, or a list of lines joined with line breaks.
 - A plural has `one` and `other` forms. A list has a `header`, an `item` repeated for each
   entry, a `separator` and an `empty` text.
+- A number a message shows through a value, such as `{startingBalance}` in the `balances`
+  empty text, comes from the code. Change it in `src/features/betting/creditRules.js`, not here.
 
 `npm test` fails, naming the line and column or the message, if the file does not parse, a
 message is missing, or a message uses a value it is not given. It also fails if the
@@ -413,7 +416,9 @@ unit tested; handlers and Discord responses are checked by hand on the server.
 |---------|-----|-------------|
 | `/beg` | Anyone with ≤ 10 credits | Post a public plea for donations with three buttons |
 
-Users with more than 10 credits receive a private "You are too rich to beg" reply. Any other user can click a donate button to transfer 1, 50, or 100 credits to the beggar. Donors cannot donate to themselves.
+Users with more than 10 credits receive a private "You are too rich to beg" reply. Any other user can click a donate button to transfer 1, 50, or 100 credits to the beggar. Donors cannot donate to themselves. A press carrying any other amount is refused and logged (`action=donateRefused`).
+
+The starting balance (1000), the beg limit (10) and the donate amounts are constants in `src/features/betting/creditRules.js`. Everything that names one reads it from there: the handlers, the `/balances` empty text, the `/balances` and `/beg` descriptions and `migrate.js`. To change one, edit that file, run `npm test`, commit and push. A changed description needs `npm run register`; a changed starting balance reaches the database default only when `npm run migrate` is run.
 
 #### Betting rules
 
@@ -473,7 +478,7 @@ Stores each Discord user and their current credit balance.
 | Column | Type | Constraints | Default |
 |--------|------|-------------|---------|
 | `user_id` | `TEXT` | `PRIMARY KEY` | — |
-| `balance` | `INTEGER` | `NOT NULL` | `1000` |
+| `balance` | `INTEGER` | `NOT NULL` | `STARTING_BALANCE` (1000), from `creditRules.js` when the migration runs |
 
 ### `predictions`
 
