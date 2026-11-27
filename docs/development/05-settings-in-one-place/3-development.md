@@ -24,7 +24,7 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 
 | Feature | Requirements | Status |
 |---|---|---|
-| F1 — A forced pin shows its count | M3 | in acceptance: tests green, awaiting the developer's push |
+| F1 — A forced pin shows its count | M3 | accepted |
 | F2 — Credit values in one place | M1, M2, M4, S3, C1, C2 | planned |
 | F3 — Forcepin's description, and the betting checks never run live | S1, S2 | planned |
 
@@ -37,7 +37,7 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 
 | # | Requirement | Demonstrated by | Verdict |
 |---|---|---|---|
-| M3 | Forced pin heading shows its count | Unit tests so far; live check MC1, MC2 pending | not yet run |
+| M3 | Forced pin heading shows its count | Unit tests for the heading, `countPinReactions` and the worker edit; MC1 live | Pass |
 
 ## Manual checks
 
@@ -47,7 +47,7 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 
 | # | Check | How | Result |
 |---|---|---|---|
-| MC1 | Forcepin heading shows the 📌 count | Developer forcepins a throwaway message | not yet run |
+| MC1 | Forcepin heading shows the 📌 count | Developer forcepins a throwaway message | Pass (developer's word, 2026-11-27) |
 | MC2 | Another 📌 updates a forced pin's count | Waived by the developer as low risk: the worker path is unchanged and `helpers.test.js` covers a forced pin at 2 | Pass (unit test only, not run live) |
 
 ## Feedback and triage
@@ -74,5 +74,6 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 
 - **2026-11-27** — development started; F1 coded test-first, version 1.4.1-alpha stamped.
 - **2026-11-27** — developer: run manual checks only where there is risk; low risk passes on tests. MC2 waived.
+- **2026-11-27** — developer: MC1 passed; S2 (MC5) waived as Pass with a limit, unit-tested and never seen live.
 
 ## Evidence
