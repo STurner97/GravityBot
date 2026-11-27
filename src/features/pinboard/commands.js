@@ -50,7 +50,7 @@ export const PINBOARD_COMMANDS = [
       {
         type: 1,
         name: 'forcepin',
-        description: 'Force pin a message (for testing)',
+        description: 'Pin a message by hand, or bring back one taken down',
         options: [
           {
             type: 3,
