@@ -1,16 +1,17 @@
 ---
 build: 05-settings-in-one-place
 phase: 3-development
-status: awaiting-signoff
+status: signed-off
 size: standard
 format: 2
-signed_off: 1-requirements, 2-design
-signed_off_by: 1-requirements=Ferby, 2-design=Ferby
+signed_off: 1-requirements, 2-design, 3-development
+signed_off_by: 1-requirements=Ferby, 2-design=Ferby, 3-development=Ferby
 blocked_on: 
+accepted: 16c7aa19bf5d3628edb18c804012a008a8214edd
 version: 1.4.1-alpha
 stage: alpha
 gate: developer accepts the build: every Must accepted, tests passing, clean tree
-next: Developer reviews the acceptance table (waivers: S2, MC2, MC3; limits on M4, C2) and signs off 3-development
+next: advance to 4-review
 updated: 2026-11-27
 ---
 
