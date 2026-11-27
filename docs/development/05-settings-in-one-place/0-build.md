@@ -1,14 +1,16 @@
 ---
 build: 05-settings-in-one-place
-phase: 1-requirements
-status: signed-off
+phase: 2-design
+status: awaiting-signoff
 size: standard
 format: 2
 signed_off: 1-requirements
 signed_off_by: 1-requirements=Ferby
 blocked_on: 
-gate: developer agrees the MoSCoW list, Won't-have included
-next: advance to 2-design
+gate: developer approves the design and feature plan, including any revised MoSCoW
+version: 1.4.1-alpha
+stage: alpha
+next: developer answers O1-O4 and approves design: P1 forcepin count, P3 W8, version
 updated: 2026-11-27
 ---
 
@@ -18,24 +20,35 @@ updated: 2026-11-27
 
 ## What this build is
 
-<!-- One paragraph. What is being built, in the developer's terms. -->
+The starting credits, the beg limit and the donate amounts move into one file,
+`src/features/betting/creditRules.js`, and everything that names them reads them from there,
+messages and the database setup script included. A forced pin's heading shows its real 📌 count,
+and `/pinboard forcepin` loses "(for testing)" from its description. The betting checks never
+run live in build 03 are run on throwaway predictions.
 
 ## Why it is this build
 
-<!-- What it unblocks, or why now. -->
+Build 03 put every message's wording in `messages.json`; the numbers that wording mentions were
+the next thing to gather (build 03's W5). Build 04 left the forced heading's fixed count (W7) and
+forcepin's description (W10), both small and both wording.
 
 ## What changed during the build
 
-<!-- Decisions that moved the shape of the work, so a returning reader is not surprised by the
-     documents. One dated line each, pointing at where the detail lives (a requirement id, an
-     edit log, an O<n>); never retell it here. Added to as the build goes, not at the end. -->
+- **2026-11-27** — design proposes Discord's reaction count at forcepin (P1, O1) and a new W8 for
+  the donate button's unchecked amount (P3, O3). See [2-design.md](2-design.md).
 
 ## Open questions
 
 | # | Question | Status |
 |---|---|---|
-<!-- | O1 | ... | Open | -->
+| O1 | At forcepin, Discord's reaction count (no extra call, can read one high) or the exact count (a second Discord call)? | Open |
+| O2 | Who registers the slash commands, and how, with no `.env` or Heroku CLI on this machine? | Open |
+| O3 | Does the donate button's unchecked amount go into the Won't-have list as W8, for build 06? | Open |
+| O4 | Is 1.4.1-alpha the version? | Open |
 
 ## Notes for whoever picks this up
 
-<!-- Anything a returning reader would otherwise have to rediscover. -->
+- Every push to `main` goes live. Acceptance of each feature needs the developer's push.
+- A live `/pinboard forcepin` posts publicly in the pinboard channel.
+- `migrate.js` is not run in this build. Its SQL stays the same while the starting balance is
+  1000.
