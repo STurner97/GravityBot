@@ -10,7 +10,7 @@ blocked_on:
 version: 1.4.1-alpha
 stage: alpha
 gate: developer accepts the build: every Must accepted, tests passing, clean tree
-next: F1 coded, 217 tests green, committed 207bfad. Developer pushes, then runs MC1 and MC2 on a throwaway message
+next: F1-F3 coded, 229 tests green. Developer pushes, runs npm run register in Heroku one-off console, pastes output, checks forcepin description in Discord (MC4)
 updated: 2026-11-27
 ---
 
