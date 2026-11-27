@@ -1,7 +1,7 @@
 ---
 build: 05-settings-in-one-place
 phase: 3-development
-status: in-progress
+status: awaiting-signoff
 size: standard
 format: 2
 signed_off: 1-requirements, 2-design
@@ -10,7 +10,7 @@ blocked_on:
 version: 1.4.1-alpha
 stage: alpha
 gate: developer accepts the build: every Must accepted, tests passing, clean tree
-next: F1-F3 coded, 229 tests green. Developer pushes, runs npm run register in Heroku one-off console, pastes output, checks forcepin description in Discord (MC4)
+next: Developer reviews the acceptance table (waivers: S2, MC2, MC3; limits on M4, C2) and signs off 3-development
 updated: 2026-11-27
 ---
 

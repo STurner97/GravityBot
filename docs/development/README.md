@@ -11,7 +11,7 @@ prose below the fence, not the table.
 | [Build 02 — Betting messages from a template file](02-message-templates/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 03 — Pinboard, debug and channel-denial messages from the template file](03-remaining-wording/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 04 — Admin re-checks and taking pins down](04-admin-checks-and-unpin/0-build.md) | 5-publish | signed off | — | build complete |
-| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 3-development | in progress | — | F1-F3 coded, 229 tests green. Developer pushes, runs npm run register in Heroku one-off console, pastes output, checks forcepin description in Discord (MC4) |
+| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 3-development | awaiting sign-off | — | Developer reviews the acceptance table (waivers: S2, MC2, MC3; limits on M4, C2) and signs off 3-development |
 
 **By phase**
 
