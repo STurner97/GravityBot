@@ -48,7 +48,7 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 | # | Check | How | Result |
 |---|---|---|---|
 | MC1 | Forcepin heading shows the 📌 count | Developer forcepins a throwaway message | not yet run |
-| MC2 | Another 📌 updates a forced pin's count | Developer reacts below threshold | not yet run |
+| MC2 | Another 📌 updates a forced pin's count | Waived by the developer as low risk: the worker path is unchanged and `helpers.test.js` covers a forced pin at 2 | Pass (unit test only, not run live) |
 
 ## Feedback and triage
 
@@ -73,5 +73,6 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 ## Edit log
 
 - **2026-11-27** — development started; F1 coded test-first, version 1.4.1-alpha stamped.
+- **2026-11-27** — developer: run manual checks only where there is risk; low risk passes on tests. MC2 waived.
 
 ## Evidence
