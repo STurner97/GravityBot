@@ -11,7 +11,7 @@ prose below the fence, not the table.
 | [Build 02 — Betting messages from a template file](02-message-templates/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 03 — Pinboard, debug and channel-denial messages from the template file](03-remaining-wording/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 04 — Admin re-checks and taking pins down](04-admin-checks-and-unpin/0-build.md) | 5-publish | signed off | — | build complete |
-| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 3-development | in progress | — | write the development document |
+| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 3-development | in progress | — | F1 coded, 217 tests green, committed 207bfad. Developer pushes, then runs MC1 and MC2 on a throwaway message |
 
 **By phase**
 

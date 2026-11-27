@@ -10,7 +10,7 @@ blocked_on:
 version: 1.4.1-alpha
 stage: alpha
 gate: developer accepts the build: every Must accepted, tests passing, clean tree
-next: write the development document
+next: F1 coded, 217 tests green, committed 207bfad. Developer pushes, then runs MC1 and MC2 on a throwaway message
 updated: 2026-11-27
 ---
 
