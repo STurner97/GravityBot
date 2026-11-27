@@ -1,7 +1,7 @@
 ---
 build: 05-settings-in-one-place
-phase: 4-review
-status: signed-off
+phase: 5-publish
+status: awaiting-signoff
 size: standard
 format: 2
 signed_off: 1-requirements, 2-design, 3-development, 4-review
@@ -10,8 +10,8 @@ blocked_on:
 accepted: 16c7aa19bf5d3628edb18c804012a008a8214edd
 version: 1.4.1-alpha
 stage: alpha
-gate: documents match reality, final acceptance passed, next steps written
-next: advance to 5-publish
+gate: developer confirms the distributable installs and runs; version and stage recorded, or nothing to publish
+next: The developer confirms install rows 1-2 (or waives them), then signs off 5-publish
 updated: 2026-11-27
 ---
 
