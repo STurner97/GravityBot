@@ -56,7 +56,7 @@ Pushing the review commits redeploys the same behaviour.
 | M1 | One named constant per credit value, in one file | Pass | Pass: only `creditRules.js` and tests hold the numbers (evidence 2) | — |
 | M2 | `balances.empty` shows the starting credits through a placeholder | Pass | Pass | — |
 | M3 | A forced pin's heading shows its real 📌 count | Pass | Pass with a limit: at forcepin it is Discord's count, which can read one high (P1, accepted at design) | — |
-| M4 | No behaviour changes | Pass with a limit: tests only | Pass with a limit: tests only. `/beg` and the donate buttons not run live since the change | — |
+| M4 | No behaviour changes | Pass with a limit: tests only | Pass with a limit: `/balances` and `/beg` seen live (FA1); the donate buttons not run live since the change | — |
 | S1 | Forcepin's description names bringing a pin back, registered | Pass | Pass | — |
 | S2 | The betting checks never run live are run | Pass with a limit: waived | Pass with a limit: waived, never seen live. Carried as W9 | — |
 | S3 | `migrate.js`'s default cannot drift from the constant | Pass | Pass: in the source. The live database's default moves only when `migrate.js` runs (P2) | — |
@@ -85,7 +85,7 @@ it now lives in CLAUDE.md, where conventions are kept.
 | Issue | Evidence | Size | Outcome |
 |---|---|---|---|
 | I1 — The donate refusal has no handler test. `isDonateAmount` is tested; the guard in `handleDonateButton` that calls it is only read | `buttons.js` imports `betting.js`, which imports `db.js`, so a test of the handler needs its data functions passed in, as `resolveModal.js` does. `parseInt` gives the guard a number, so the bot's own buttons pass it | Outside scope: a test gap behind a refactor, like W4 | Build 06 (W8), with forcepin's test |
-| I2 — The betting checks never run live, carried since build 03, are still never run live: Next across a resolve, "too rich to beg", no winners, no refunds | S2 waived at development; 3-development.md MC5 | Outside scope: the code they cover did not change in this build | W9, run when a build next changes that code. The developer may say otherwise |
+| I2 — Three of the betting checks never run live, carried since build 03, are still never run live: Next across a resolve, no winners, no refunds. "Too rich to beg" was seen in FA1 | S2 waived at development; 3-development.md MC5 | Outside scope: the code they cover did not change in this build | W9, run when a build next changes that code. The developer may say otherwise |
 | I3 — `catalog.js`'s comment on `listMessage` contradicted itself | The two comment lines above `listMessage` | Small: comment only, no behaviour | Fixed in review. `npm test` 229 of 229 |
 
 ## Final acceptance
@@ -98,8 +98,8 @@ risk, FA1 is the smoke test of the moved values; FA2 is optional.
 
 | # | Check | How | Result |
 |---|---|---|---|
-| FA1 | The moved credit values read as before (M4 smoke, M1, M2) | The developer runs `/balances` and `/beg`, both private replies. `/balances` lists balances, or the default-balance text with 1000. `/beg`, with a balance over 10, says "too rich". Neither writes a row: the developer's `users` row already exists | Not yet run |
-| FA2 | Another 📌 updates a forced pin's count (MC2) | On a throwaway message already force-pinned, another person adds a 📌 below the threshold: the heading's count goes up and still says "(forced)". Posts publicly | Not yet run |
+| FA1 | The moved credit values read as before (M4 smoke, M1, M2) | The developer runs `/balances` and `/beg`, both private replies. `/balances` lists balances, or the default-balance text with 1000. `/beg`, with a balance over 10, says "too rich". Neither writes a row: the developer's `users` row already exists | Pass (developer's word, 2026-11-27) |
+| FA2 | Another 📌 updates a forced pin's count (MC2) | On a throwaway message already force-pinned, another person adds a 📌 below the threshold: the heading's count goes up and still says "(forced)". Posts publicly | Waived by the developer as low risk: not run, unit test only |
 
 ## What this build retired
 
@@ -127,7 +127,7 @@ What is waiting, from this build and earlier ones:
 - **W5**: a forcepin of a message already on the board posting a second copy.
 - **W8 (I1)**: a unit test of the donate refusal, with `handleDonateButton`'s data calls passed
   in.
-- **W9 (I2)**: the build-03 betting checks, run when their code next changes.
+- **W9 (I2)**: three build-03 betting checks, run when their code next changes.
 - **W7**: the debug list limits and the predictions page size beside the other values, if
   wanted. W2 and W6 stay not planned.
 
@@ -142,6 +142,7 @@ Recommended order:
 ## Edit log
 
 - **2026-11-27** — review drafted: deployment and rollback, documents checked, README and CLAUDE.md updated, I1-I3 found, I3 fixed, final acceptance planned.
+- **2026-11-27** — developer: FA1 passed, "too rich to beg" seen live; FA2 waived as low risk.
 
 ## Evidence
 

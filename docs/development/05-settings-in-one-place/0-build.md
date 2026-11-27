@@ -11,7 +11,7 @@ accepted: 16c7aa19bf5d3628edb18c804012a008a8214edd
 version: 1.4.1-alpha
 stage: alpha
 gate: documents match reality, final acceptance passed, next steps written
-next: Developer runs FA1 (/balances, /beg) and says whether FA2 runs or is waived
+next: Developer signs off review; then 5-publish in a fresh session
 updated: 2026-11-27
 ---
 

@@ -63,7 +63,7 @@ W6, the betting checks never seen live, which use the values this build gathers.
 | W6 | Limiting who can take a pin down to `ADMIN_IDS`; deletions the worker missed (build 04's W3, W4) | Not planned, unchanged |
 | W7 | The two debug list limits (10 and 5) and the predictions page size (5) moving beside the others | A later build, if wanted. They show in no message |
 | W8 | A unit test of the donate refusal, with `handleDonateButton`'s data calls passed in (review I1) | Build 06, with W4 |
-| W9 | The build-03 betting checks, waived as S2: Next across a resolve, "too rich to beg", no winners, no refunds (review I2) | Run when a build next changes the code they cover |
+| W9 | Three build-03 betting checks, waived as S2: Next across a resolve, no winners, no refunds. "Too rich to beg" was seen in review's FA1 (review I2) | Run when a build next changes the code they cover |
 
 ## Decisions taken in this phase
 

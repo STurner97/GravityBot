@@ -11,7 +11,7 @@ prose below the fence, not the table.
 | [Build 02 — Betting messages from a template file](02-message-templates/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 03 — Pinboard, debug and channel-denial messages from the template file](03-remaining-wording/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 04 — Admin re-checks and taking pins down](04-admin-checks-and-unpin/0-build.md) | 5-publish | signed off | — | build complete |
-| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 4-review | in progress | — | Developer runs FA1 (/balances, /beg) and says whether FA2 runs or is waived |
+| [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 4-review | in progress | — | Developer signs off review; then 5-publish in a fresh session |
 
 **By phase**
 
