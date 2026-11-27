@@ -10,6 +10,7 @@ import {
   changeBalance,
   voidPrediction,
 } from '../../../betting.js';
+import { STARTING_BALANCE, BEG_BALANCE_LIMIT, DONATE_AMOUNTS } from './creditRules.js';
 import { ephemeral, public_ } from '../../lib/response.js';
 import { messageText } from '../../lib/messages/index.js';
 import { isAdmin } from '../../lib/auth.js';
@@ -40,7 +41,7 @@ export async function handleBalances(interaction) {
   const balances = await getAllBalances();
 
   const items = balances.map(row => ({ userId: row.user_id, balance: row.balance }));
-  return ephemeral(messageText('balances', { items }));
+  return ephemeral(messageText('balances', { items, startingBalance: STARTING_BALANCE }));
 }
 
 export function handlePredict() {
@@ -129,9 +130,6 @@ export async function handleVoidPrediction(interaction) {
     refunds,
   }));
 }
-
-const BEG_BALANCE_LIMIT = 10;
-const DONATE_AMOUNTS = [1, 50, 100];
 
 function buildDonateButtons(targetUserId) {
   return [{

@@ -1,11 +1,12 @@
 import 'dotenv/config';
 import { query } from './db.js';
+import { STARTING_BALANCE } from './src/features/betting/creditRules.js';
 
 async function migrate() {
   await query(`
     CREATE TABLE IF NOT EXISTS users (
       user_id TEXT PRIMARY KEY,
-      balance INTEGER NOT NULL DEFAULT 1000
+      balance INTEGER NOT NULL DEFAULT ${STARTING_BALANCE}
     );
   `);
 
@@ -69,9 +70,9 @@ async function migrate() {
     DO $$
     BEGIN
       IF (SELECT column_default FROM information_schema.columns
-          WHERE table_name = 'users' AND column_name = 'balance') <> '1000'
+          WHERE table_name = 'users' AND column_name = 'balance') <> '${STARTING_BALANCE}'
       THEN
-        ALTER TABLE users ALTER COLUMN balance SET DEFAULT 1000;
+        ALTER TABLE users ALTER COLUMN balance SET DEFAULT ${STARTING_BALANCE};
       END IF;
     END $$;
   `);

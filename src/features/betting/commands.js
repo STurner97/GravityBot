@@ -1,3 +1,5 @@
+import { STARTING_BALANCE, BEG_BALANCE_LIMIT } from './creditRules.js';
+
 export const BETTING_COMMANDS = [
   {
     name: 'balance',
@@ -85,14 +87,14 @@ export const BETTING_COMMANDS = [
   },
   {
     name: 'balances',
-    description: "View everyone's balance (excludes default 1000)",
+    description: `View everyone's balance (excludes default ${STARTING_BALANCE})`,
     type: 1,
     integration_types: [0, 1],
     contexts: [0, 1, 2],
   },
   {
     name: 'beg',
-    description: 'Beg other users for credits (only available if you have 10 or fewer credits)',
+    description: `Beg other users for credits (only available if you have ${BEG_BALANCE_LIMIT} or fewer credits)`,
     type: 1,
     integration_types: [0, 1],
     contexts: [0, 2],

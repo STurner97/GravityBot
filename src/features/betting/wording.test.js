@@ -28,7 +28,14 @@ test('/balances lists every balance', () => {
 });
 
 test('/balances when nobody has a balance row', () => {
-  assert.equal(text('balances', { items: [] }), '💰 Everyone has the default balance (1000 credits).');
+  assert.equal(
+    text('balances', { items: [], startingBalance: 1000 }),
+    '💰 Everyone has the default balance (1000 credits).'
+  );
+  assert.equal(
+    text('balances', { items: [], startingBalance: 250 }),
+    '💰 Everyone has the default balance (250 credits).'
+  );
 });
 
 test('the admin denial', () => {
@@ -83,6 +90,10 @@ test('donate buttons say Credit for one and Credits otherwise', () => {
 test('donation announcement says credit for one and credits otherwise', () => {
   assert.equal(text('donate.donated', { donorId: '1', amount: 1, recipientId: '2' }), '<@1> donated **1** credit to <@2>!');
   assert.equal(text('donate.donated', { donorId: '1', amount: 50, recipientId: '2' }), '<@1> donated **50** credits to <@2>!');
+});
+
+test('a refused donation amount', () => {
+  assert.equal(text('donate.invalidAmount'), '❌ That donation amount is not allowed.');
 });
 
 test('donating to yourself', () => {

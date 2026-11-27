@@ -98,7 +98,7 @@ function compileList(node, spec) {
     header: compileListPart(node, 'header', spec.values, { optional: true }),
     item: compileListPart(node, 'item', spec.itemValues, { optional: false }),
     separator: compileListPart(node, 'separator', [], { optional: true }),
-    empty: compileListPart(node, 'empty', spec.values, { optional: true }),
+    empty: compileListPart(node, 'empty', spec.emptyValues, { optional: true }),
   };
 }
 

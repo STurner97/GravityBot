@@ -25,8 +25,8 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 | Feature | Requirements | Status |
 |---|---|---|
 | F1 — A forced pin shows its count | M3 | accepted |
-| F2 — Credit values in one place | M1, M2, M4, S3, C1, C2 | planned |
-| F3 — Forcepin's description, and the betting checks never run live | S1, S2 | planned |
+| F2 — Credit values in one place | M1, M2, M4, S3, C1, C2 | coded, tests green, committed; MC3 waived (see Manual checks) |
+| F3 — Forcepin's description, and the betting checks never run live | S1, S2 | planned; S2 waived as Pass with a limit |
 
 ## Acceptance — requirement by requirement
 
@@ -48,6 +48,7 @@ The plan is [2-design.md](2-design.md)'s, in its order.
 | # | Check | How | Result |
 |---|---|---|---|
 | MC1 | Forcepin heading shows the 📌 count | Developer forcepins a throwaway message | Pass (developer's word, 2026-11-27) |
+| MC3 | `/balances`, `/beg`, donate buttons act as before | Waived by the developer as low risk: constants moved, covered by `creditRules.test.js` and the wording tests; C2's refusal cannot be produced from Discord's buttons | Pass (tests only, not run live) |
 | MC2 | Another 📌 updates a forced pin's count | Waived by the developer as low risk: the worker path is unchanged and `helpers.test.js` covers a forced pin at 2 | Pass (unit test only, not run live) |
 
 ## Feedback and triage

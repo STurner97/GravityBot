@@ -9,6 +9,7 @@ const catalog = {
   'greeting.plain': textMessage([]),
   'donate.button': pluralMessage('amount'),
   'people': listMessage({ itemValues: ['name'] }),
+  'crowd': listMessage({ itemValues: ['name'], emptyValues: ['room'] }),
 };
 
 const goodFile = {
@@ -19,6 +20,11 @@ const goodFile = {
   },
   donate: { button: { uses: '{amount}', one: '{amount} Credit', other: '{amount} Credits' } },
   people: { header: 'People:\n', item: { uses: '{name}', text: '- {name}' }, separator: '\n', empty: 'Nobody' },
+  crowd: {
+    header: 'Crowd:\n',
+    item: { uses: '{name}', text: '- {name}' },
+    empty: { uses: '{room}', text: 'Nobody in {room}' },
+  },
 };
 
 const check = (file, usedCatalog = catalog) =>
@@ -144,6 +150,24 @@ test('a list item is checked against the item values, not the list values', () =
   const file = structuredClone(goodFile);
   file.people.header = 'Hello {name}';
   assert.match(problemsOf(file)[0].problem, /\{name\}/);
+});
+
+test('a list empty text may use the empty values, and renders with them', () => {
+  const { messages, problems } = check(goodFile);
+  assert.deepEqual(problems, []);
+  assert.equal(renderMessage(messages.get('crowd'), { items: [], room: 'the hall' }), 'Nobody in the hall');
+});
+
+test('a list header may not use the empty values', () => {
+  const file = structuredClone(goodFile);
+  file.crowd.header = 'Crowd in {room}:\n';
+  assert.match(problemsOf(file)[0].problem, /header.*\{room\}/);
+});
+
+test('a list empty text must declare the empty values it uses', () => {
+  const file = structuredClone(goodFile);
+  file.crowd.empty = 'Nobody';
+  assert.match(problemsOf(file)[0].problem, /empty.*uses/);
 });
 
 test('a message that is the wrong kind is a problem', () => {

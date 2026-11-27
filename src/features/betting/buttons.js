@@ -3,6 +3,7 @@ import { messageText } from '../../lib/messages/index.js';
 import { ephemeral, public_, updateMessage } from '../../lib/response.js';
 import { decode } from '../../lib/customId.js';
 import { bettingErrorReply } from './bettingErrorReply.js';
+import { isDonateAmount } from './creditRules.js';
 import { buildBetModal } from './buildModals.js';
 import { loadPredictionsPage } from './loadPredictionsPage.js';
 
@@ -14,6 +15,11 @@ export async function handleDonateButton(interaction) {
 
   if (donorId === targetUserId) {
     return ephemeral(messageText('donate.self'));
+  }
+
+  if (!isDonateAmount(amount)) {
+    console.log(`[Betting] donorId=${donorId} recipientId=${targetUserId} amount=${amount} action=donateRefused`);
+    return ephemeral(messageText('donate.invalidAmount'));
   }
 
   const result = await donateCredits(donorId, targetUserId, amount);

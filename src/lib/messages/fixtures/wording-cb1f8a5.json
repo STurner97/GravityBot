@@ -23,7 +23,10 @@
       "uses": "{userId} {balance}",
       "text": ["<@{userId}>: **{balance}** credits", ""]
     },
-    "empty": "💰 Everyone has the default balance (1000 credits)."
+    "empty": {
+      "uses": "{startingBalance}",
+      "text": "💰 Everyone has the default balance ({startingBalance} credits)."
+    }
   },
   "denied": {
     "admin": "❌ You do not have permission to use this command.",
@@ -85,7 +88,8 @@
       "one": "<@{donorId}> donated **{amount}** credit to <@{recipientId}>!",
       "other": "<@{donorId}> donated **{amount}** credits to <@{recipientId}>!"
     },
-    "self": "You cannot donate to yourself."
+    "self": "You cannot donate to yourself.",
+    "invalidAmount": "❌ That donation amount is not allowed."
   },
   "changeBalance": {
     "set": {

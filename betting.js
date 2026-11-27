@@ -1,5 +1,5 @@
 import { query, withTransaction } from './db.js';
-import { STARTING_BALANCE } from './src/config.js';
+import { STARTING_BALANCE } from './src/features/betting/creditRules.js';
 
 async function ensureUser(userId, client) {
     const q = client || { query };

@@ -13,7 +13,13 @@ export const pluralMessage = (countName, otherValues = [], { shownAs } = {}) => 
 });
 
 // `values` are shared by the header and the empty text; `itemValues` belong to each item.
-export const listMessage = ({ itemValues, values = [] }) => ({ kind: 'list', itemValues, values });
+// `emptyValues`, when given, are the values only the empty text may use, in place of `values`.
+export const listMessage = ({ itemValues, values = [], emptyValues = values }) => ({
+  kind: 'list',
+  itemValues,
+  values,
+  emptyValues,
+});
 
 const CHANGE_BALANCE_VALUES = ['amount', 'userId', 'oldBalance', 'newBalance'];
 
@@ -21,7 +27,8 @@ export const catalog = {
   'balance.own': textMessage(['balance']),
   'balance.other': textMessage(['userId', 'balance']),
   'balance.invalidUser': textMessage(),
-  'balances': listMessage({ itemValues: ['userId', 'balance'] }),
+  'balances': listMessage({ itemValues: ['userId', 'balance'], emptyValues: ['startingBalance'] }),
+  'donate.invalidAmount': textMessage(),
   'denied.admin': textMessage(),
   'denied.channel': textMessage(),
   'prediction.notFound': textMessage(['predictionId']),
