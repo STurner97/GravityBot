@@ -1,7 +1,7 @@
 # Build 05 — Phase 1: Requirements
 
 <!-- pipeline:nav -->
-> **Build 05 — Message values in one place** · Phase 1 of 5 · in progress
+> **Build 05 — Message values in one place** · Phase 1 of 5 · signed off
 > [State](0-build.md) · Design → · [All builds](../README.md)
 <!-- /pipeline:nav -->
 
@@ -31,24 +31,24 @@ W6, the betting checks never seen live, which use the values this build gathers.
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| M1 | The starting credits, beg limit and donate amounts each live in one named constant in one file. No other code or message holds its own copy of the number | The developer reads the file and a search for the old literals in `src/` finds none outside tests | proposed |
-| M2 | `balances.empty` shows the starting credits through a placeholder, not the literal 1000. A wording test proves it reads the same as before | The developer reads the message; `npm test` passes | proposed |
-| M3 | A forced pin's heading shows its real 📌 count, singular or plural by count, as a natural pin's does (W7) | The developer sees a forced pin's heading with a count above 1, or the unit test if the live check is not run | proposed |
-| M4 | No behaviour changes: balances, `/beg`, the donate buttons and the pin threshold act as before. Existing pins and rows are untouched | `npm test` passes; the developer runs `/beg` and the donate buttons once | proposed |
+| M1 | The starting credits, beg limit and donate amounts each live in one named constant in one file. No other code or message holds its own copy of the number | The developer reads the file and a search for the old literals in `src/` finds none outside tests | 2026-11-27 |
+| M2 | `balances.empty` shows the starting credits through a placeholder, not the literal 1000. A wording test proves it reads the same as before | The developer reads the message; `npm test` passes | 2026-11-27 |
+| M3 | A forced pin's heading shows its real 📌 count, singular or plural by count, as a natural pin's does (W7) | The developer sees a forced pin's heading with a count above 1, or the unit test if the live check is not run | 2026-11-27 |
+| M4 | No behaviour changes: balances, `/beg`, the donate buttons and the pin threshold act as before. Existing pins and rows are untouched | `npm test` passes; the developer runs `/beg` and the donate buttons once | 2026-11-27 |
 
 ### Should have
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| S1 | `/pinboard forcepin`'s description no longer says "(for testing)" and names bringing back a taken-down pin (W10). The commands are registered again so Discord shows it | The developer sees the new description in Discord | proposed |
-| S2 | The betting checks never run live are run: Next across a resolve, "too rich to beg", the no-winners and no-refunds announcements (W6), on throwaway predictions | Each recorded with a real verdict in acceptance | proposed |
-| S3 | The `migrate.js` default for new users' balance and the constant cannot drift apart unnoticed: a test fails if they differ | `npm test` fails when one is changed | proposed |
+| S1 | `/pinboard forcepin`'s description no longer says "(for testing)" and names bringing back a taken-down pin (W10). The commands are registered again so Discord shows it | The developer sees the new description in Discord | 2026-11-27 |
+| S2 | The betting checks never run live are run: Next across a resolve, "too rich to beg", the no-winners and no-refunds announcements (W6), on throwaway predictions | Each recorded with a real verdict in acceptance | 2026-11-27 |
+| S3 | The `migrate.js` default for new users' balance and the constant cannot drift apart unnoticed: a test fails if they differ | `npm test` fails when one is changed | 2026-11-27 |
 
 ### Could have
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| C1 | The `/balances` command description reads the starting credits from the constant, so "excludes default 1000" cannot go stale. This is a slash command definition, which stays in code | The developer reads `commands.js` | proposed |
+| C1 | The `/balances` command description reads the starting credits from the constant, so "excludes default 1000" cannot go stale. This is a slash command definition, which stays in code | The developer reads `commands.js` | 2026-11-27 |
 
 ### Won't have — in this build
 
@@ -87,3 +87,4 @@ W6, the betting checks never seen live, which use the values this build gathers.
      check requires at least one dated entry before sign-off. -->
 
 - **2026-11-27** — requirements drafted from build 04's candidates; W5 read as values in code.
+- **2026-11-27** — developer signed off requirements: M1-M4, S1-S3, C1 agreed as drafted. S3 kept, and who registers the commands (R5) is left to design.

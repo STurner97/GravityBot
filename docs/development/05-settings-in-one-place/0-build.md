@@ -1,13 +1,14 @@
 ---
 build: 05-settings-in-one-place
 phase: 1-requirements
-status: awaiting-signoff
+status: signed-off
 size: standard
 format: 2
-signed_off: 
+signed_off: 1-requirements
+signed_off_by: 1-requirements=Ferby
 blocked_on: 
 gate: developer agrees the MoSCoW list, Won't-have included
-next: the developer agrees M1-M4, S1-S3, C1 and the Won-t-have list
+next: advance to 2-design
 updated: 2026-11-27
 ---
 
