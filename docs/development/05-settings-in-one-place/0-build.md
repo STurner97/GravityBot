@@ -10,7 +10,7 @@ blocked_on:
 gate: developer approves the design and feature plan, including any revised MoSCoW
 version: 1.4.1-alpha
 stage: alpha
-next: developer answers O1-O4 and approves design: P1 forcepin count, P3 W8, version
+next: developer approves design with O1-O4 folded in, C2 added; then pipeline signoff
 updated: 2026-11-27
 ---
 
@@ -36,15 +36,16 @@ forcepin's description (W10), both small and both wording.
 
 - **2026-11-27** — design proposes Discord's reaction count at forcepin (P1, O1) and a new W8 for
   the donate button's unchecked amount (P3, O3). See [2-design.md](2-design.md).
+- **2026-11-27** — O1-O4 answered; the donate check became C2, a Could in this build, not W8.
 
 ## Open questions
 
 | # | Question | Status |
 |---|---|---|
-| O1 | At forcepin, Discord's reaction count (no extra call, can read one high) or the exact count (a second Discord call)? | Open |
-| O2 | Who registers the slash commands, and how, with no `.env` or Heroku CLI on this machine? | Open |
-| O3 | Does the donate button's unchecked amount go into the Won't-have list as W8, for build 06? | Open |
-| O4 | Is 1.4.1-alpha the version? | Open |
+| O1 | At forcepin, Discord's reaction count (no extra call, can read one high) or the exact count (a second Discord call)? | Answered 2026-11-27: Discord's count |
+| O2 | Who registers the slash commands, and how, with no `.env` or Heroku CLI on this machine? | Answered 2026-11-27: the developer, `npm run register` in a Heroku one-off console after F3's push |
+| O3 | Does the donate button's unchecked amount go into the Won't-have list as W8, for build 06? | Answered 2026-11-27: no, C2 in this build |
+| O4 | Is 1.4.1-alpha the version? | Answered 2026-11-27: yes |
 
 ## Notes for whoever picks this up
 

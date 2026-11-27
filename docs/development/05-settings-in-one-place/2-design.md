@@ -119,6 +119,14 @@ with a one-line why-comment each. Its readers:
 
 `config.js` keeps environment configuration and `PREDICTIONS_PAGE_SIZE` (W7).
 
+**The donate button checks its amount (C2).** `creditRules.js` also exports a pure
+`isDonateAmount(amount)`, true only for a member of `DONATE_AMOUNTS`. `handleDonateButton`
+calls it as a guard after the self-donation check and before `donateCredits`. A refused press
+logs `[Betting] donorId=… recipientId=… amount=… action=donateRefused` and replies with a new
+generic message, `donate.invalidAmount` ("❌ That donation amount is not allowed."), added to
+the catalog, `messages.json`, the fixture and the betting wording test. Every button the bot
+shows carries an allowed amount, so their behaviour does not change (M4).
+
 **List messages get their own empty-text values.** `listMessage` takes an optional
 `emptyValues`, the values only the empty text may use. `checkMessages` compiles a list's
 `empty` against `emptyValues` when given, and its `header` against `values` as now. Rendering
@@ -169,13 +177,14 @@ No table, column or row changes, and no migration is run.
 | S2 | No code. Run during acceptance on throwaway predictions, below |
 | S3 | `migrate.js` reads the constant, so the two cannot differ in the source; a test reads `migrate.js` and fails if a balance default is written as a number (P2) |
 | C1 | The `/balances` description is built from `STARTING_BALANCE` |
+| C2 | `isDonateAmount` in `creditRules.js`, a guard in `handleDonateButton`, and the new `donate.invalidAmount` message |
 
 ### Feature plan
 
 | Feature | Requirements | Tests first | Accepted by |
 |---|---|---|---|
 | F1 — A forced pin shows its count | M3 | `pinRules.test.js`: `isPinEmoji` for 📌, `pushpin` and another emoji; `countPinReactions` with none, one match, a match among others. `pinboardEmbed.test.js` and pinboard `wording.test.js`: forced headings at 0, 1 and 3. `helpers.test.js`: a forced pin updated at 2 is "📌 2 Pins (forced)". `checkLengths` covers the new plural | The developer pushes. On a throwaway message in a whitelisted channel with one or two 📌 from other people, the developer runs `/pinboard forcepin`, which posts publicly in the pinboard channel. The heading shows that count. Another person's 📌, still below the threshold, updates it (MC1, MC2) |
-| F2 — Credit values in one place | M1, M2, M4, S3, C1 | `creditRules.test.js`: each value a positive whole number, the donate amounts distinct. `checkMessages.test.js`: a list's empty text may use `emptyValues` and its header may not. Betting `wording.test.js`: empty `balances` with `startingBalance: 1000` renders the old text. A `migrate.js` text test (S3). A test that the `/balances` description names `STARTING_BALANCE` (C1) | The developer reads `creditRules.js` and the search for the old literals. After a push, the developer runs `/balances` and `/beg` (MC3). The donate buttons need a balance of 10 or less, see MC3 |
+| F2 — Credit values in one place | M1, M2, M4, S3, C1, C2 | `creditRules.test.js`: each value a positive whole number, the donate amounts distinct; `isDonateAmount` true for 1, 50 and 100, false for 25, 0, -1 and `NaN`. Betting `wording.test.js`: `donate.invalidAmount`. `checkMessages.test.js`: a list's empty text may use `emptyValues` and its header may not. Betting `wording.test.js`: empty `balances` with `startingBalance: 1000` renders the old text. A `migrate.js` text test (S3). A test that the `/balances` description names `STARTING_BALANCE` (C1) | The developer reads `creditRules.js` and the search for the old literals. After a push, the developer runs `/balances` and `/beg` (MC3). The donate buttons need a balance of 10 or less, see MC3 |
 | F3 — Forcepin's description, and the betting checks never run live | S1, S2 | A test that forcepin's description no longer says "for testing" | The developer registers the commands (O2) and sees the new description in Discord (MC4). Then, on throwaway predictions: Next on `/predictions` across a resolve; "too rich to beg"; a resolve nobody won; a void with no bets (MC5) |
 
 F1 comes first because it is where the build meets Discord in a way the tests cannot see:
@@ -193,7 +202,7 @@ the shared emoji match.
 |---|---|---|
 | MC1 | A forcepin of a message with one or two 📌 from other people shows that number in the heading; one with none shows "📌 0 Pins (forced)". If the author reacted to their own message, the heading counts it too (P1) | M3, forcepin path |
 | MC2 | Another person adds a 📌 to the forced pin's message, below the threshold: the pin post's heading updates to the new count and still says "(forced)" | M3, worker path |
-| MC3 | `/balances` lists balances as before. `/beg` with a balance over 10 says "too rich". The donate buttons read 1, 50 and 100. Seeing them needs the developer's balance at 10 or less: `/changebalance` on the developer's own row, said aloud, set back afterwards. Pressing one's own button gives the "cannot donate to yourself" reply | M4, S2 |
+| MC3 | `/balances` lists balances as before. `/beg` with a balance over 10 says "too rich". The donate buttons read 1, 50 and 100. Seeing them needs the developer's balance at 10 or less: `/changebalance` on the developer's own row, said aloud, set back afterwards. Pressing one's own button gives the "cannot donate to yourself" reply. A refused amount (C2) cannot be produced from Discord's own buttons, so C2 is proven by its unit test and a reading of the handler, not live | M4, S2, C2 |
 | MC4 | The register run's output shows no error, and Discord shows forcepin's new description | S1 |
 | MC5 | On predictions made for the test, with only the developer's bets: `/predictions` Next across a resolve; a resolve with no winning bets; a void with no bets. Each announcement read against `messages.json`. The developer's balance changes by the bets placed | S2 |
 
@@ -215,7 +224,7 @@ the shared emoji match.
 | Target version | 1.4.1-alpha |
 | Stage | alpha |
 | Previous version | 1.4.0-alpha |
-| Why this number | PATCH: the values move without changing behaviour, the forced heading's count is a defect fix, and forcepin's description is wording. Nothing new can be done with the bot. Still alpha: the roadmap has build 06 and more to come. 1.4.1-alpha was named as 1.4.0-alpha's replacement if it were withdrawn; it never was, so the number is free. A withdrawal later would take the next free number |
+| Why this number | PATCH: the values move without changing behaviour, the forced heading's count is a defect fix, the donate check closes a missing validation, and forcepin's description is wording. Nothing new can be done with the bot. Still alpha: the roadmap has build 06 and more to come. 1.4.1-alpha was named as 1.4.0-alpha's replacement if it were withdrawn; it never was, so the number is free. A withdrawal later would take the next free number |
 
 ## Push-back on the requirements
 
@@ -224,8 +233,8 @@ and leaves out bots and the author; Discord's `count` on a fetched message inclu
 The design uses Discord's count, which costs no extra call in a handler with three seconds to
 answer. It reads one higher than the worker would when the author 📌'd their own message, and
 the first reaction change afterwards corrects it. The exact count needs a second Discord call
-per forcepin. M3 stays a Must; its verdict at forcepin will likely be *Pass with a limit*. See
-O1.
+per forcepin. M3 stays a Must; its verdict at forcepin will likely be *Pass with a limit*. The
+developer chose Discord's count (O1).
 
 **P2 — S3 can only guard the source.** With `migrate.js` reading the constant, the source
 cannot drift. The default stored in the live database can, if the value changes and
@@ -235,22 +244,25 @@ today, because no insert uses the default (R2). S3 stays a Should, met as above.
 **P3 — A new finding: the donate button trusts its amount.** `handleDonateButton` reads the
 amount from the button's `custom_id` and does not check it is one of `DONATE_AMOUNTS`. Whether
 Discord lets a client send a `custom_id` that is not on the message is not established.
-Checking it is a behaviour change, which M4 rules out here. Proposed as **W8, to build 06**.
-See O3.
+The agent proposed it as a Won't-have for build 06; the developer made it **C2, a Could in this
+build** (O3). It refuses only amounts no button offers, so M4 holds.
 
 ## Open questions for the developer
 
-| # | Question | Recommendation |
+All four answered by the developer on 2026-11-27.
+
+| # | Question | Answer |
 |---|---|---|
 | O1 | At forcepin, Discord's count (no extra call, can read one high) or the exact count (a second Discord call per forcepin)? | Discord's count |
-| O2 | Who registers the commands, and how? This machine has no `.env` or Heroku CLI | The developer, after F3's push, runs `npm run register` in a Heroku one-off console, so it registers exactly what is deployed, and pastes the output |
-| O3 | Does P3's donate check go into the Won't-have list as W8, for build 06? | Yes |
+| O2 | Who registers the commands, and how? This machine has no `.env` or Heroku CLI | The developer, after F3's push, runs `npm run register` in a Heroku one-off console, so it registers exactly what is deployed, and pastes the output to the agent |
+| O3 | Does P3's donate check go into the Won't-have list as W8, for build 06? | No: C2, a Could in this build |
 | O4 | Is 1.4.1-alpha the version? | Yes |
 
 ## Edit log
 
 - **2026-11-27** — research R1-R5 with evidence; design drafted, F1 forced count first.
 - **2026-11-27** — push-back P1-P3, open questions O1-O4, version 1.4.1-alpha proposed.
+- **2026-11-27** — O1-O4 answered: Discord's count, developer registers via Heroku console, donate check as C2 in F2, 1.4.1-alpha.
 
 ## Evidence
 

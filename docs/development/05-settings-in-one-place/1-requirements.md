@@ -49,6 +49,7 @@ W6, the betting checks never seen live, which use the values this build gathers.
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
 | C1 | The `/balances` command description reads the starting credits from the constant, so "excludes default 1000" cannot go stale. This is a slash command definition, which stays in code | The developer reads `commands.js` | 2026-11-27 |
+| C2 | A donate button press whose amount is not one of the donate amounts is refused with a generic reply and logged, and moves no credits. The buttons the bot shows act as before (added 2026-11-27, design P3) | `npm test` covers the check; the developer reads the handler | 2026-11-27 |
 
 ### Won't have — in this build
 
@@ -69,6 +70,8 @@ W6, the betting checks never seen live, which use the values this build gathers.
 - **Standard build**, with W7 and W10 from build 04 and W6 from build 03 carried in.
 - **Priorities agreed:** gathering the values and W7 are Musts, W10 and W6 are Shoulds.
 - **Build 06** holds forcepin and admin-denial work (W8, W9, W11 of build 04).
+- **The donate amount check is a Could here** (2026-11-27, the developer, at design), not a
+  Won't-have for build 06. It refuses only amounts no button offers, so M4 still holds.
 
 ## Research for the design phase
 
@@ -88,3 +91,4 @@ W6, the betting checks never seen live, which use the values this build gathers.
 
 - **2026-11-27** — requirements drafted from build 04's candidates; W5 read as values in code.
 - **2026-11-27** — developer signed off requirements: M1-M4, S1-S3, C1 agreed as drafted. S3 kept, and who registers the commands (R5) is left to design.
+- **2026-11-27** — C2 added at design (P3): donate button checks its amount. Developer chose Could over W8.
