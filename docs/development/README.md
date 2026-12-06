@@ -12,11 +12,11 @@ prose below the fence, not the table.
 | [Build 03 — Pinboard, debug and channel-denial messages from the template file](03-remaining-wording/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 04 — Admin re-checks and taking pins down](04-admin-checks-and-unpin/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 5-publish | awaiting sign-off | — | The developer confirms install rows 1-2 (or waives them), then signs off 5-publish |
-| [Build 06 — Leaderboard of participating members](06-leaderboard/0-build.md) | 1-requirements | awaiting sign-off | — | The developer agrees the MoSCoW list, rows M1-M8, S1-S2, C1, W1-W8 |
+| [Build 06 — Leaderboard of participating members](06-leaderboard/0-build.md) | 1-requirements | signed off | — | advance to 2-design |
 
 **By phase**
 
-- Requirements — [01](01-predictions-list-all/1-requirements.md) ✓ · [02](02-message-templates/1-requirements.md) ✓ · [03](03-remaining-wording/1-requirements.md) ✓ · [04](04-admin-checks-and-unpin/1-requirements.md) ✓ · [05](05-settings-in-one-place/1-requirements.md) ✓ · [06](06-leaderboard/1-requirements.md)
+- Requirements — [01](01-predictions-list-all/1-requirements.md) ✓ · [02](02-message-templates/1-requirements.md) ✓ · [03](03-remaining-wording/1-requirements.md) ✓ · [04](04-admin-checks-and-unpin/1-requirements.md) ✓ · [05](05-settings-in-one-place/1-requirements.md) ✓ · [06](06-leaderboard/1-requirements.md) ✓
 - Design — [01](01-predictions-list-all/2-design.md) ✓ · [02](02-message-templates/2-design.md) ✓ · [03](03-remaining-wording/2-design.md) ✓ · [04](04-admin-checks-and-unpin/2-design.md) ✓ · [05](05-settings-in-one-place/2-design.md) ✓
 - Development — [01](01-predictions-list-all/3-development.md) ✓ · [02](02-message-templates/3-development.md) ✓ · [03](03-remaining-wording/3-development.md) ✓ · [04](04-admin-checks-and-unpin/3-development.md) ✓ · [05](05-settings-in-one-place/3-development.md) ✓
 - Review — [01](01-predictions-list-all/4-review.md) ✓ · [02](02-message-templates/4-review.md) ✓ · [03](03-remaining-wording/4-review.md) ✓ · [04](04-admin-checks-and-unpin/4-review.md) ✓ · [05](05-settings-in-one-place/4-review.md) ✓

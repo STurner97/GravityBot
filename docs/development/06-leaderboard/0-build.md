@@ -1,13 +1,14 @@
 ---
 build: 06-leaderboard
 phase: 1-requirements
-status: awaiting-signoff
+status: signed-off
 size: standard
 format: 2
-signed_off: 
+signed_off: 1-requirements
+signed_off_by: 1-requirements=Ferby
 blocked_on: 
 gate: developer agrees the MoSCoW list, Won't-have included
-next: The developer agrees the MoSCoW list, rows M1-M8, S1-S2, C1, W1-W8
+next: advance to 2-design
 updated: 2026-12-06
 ---
 

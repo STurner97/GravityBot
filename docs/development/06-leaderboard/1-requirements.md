@@ -1,7 +1,7 @@
 # Build 06 — Phase 1: Requirements
 
 <!-- pipeline:nav -->
-> **Build 06 — Leaderboard of participating members** · Phase 1 of 5 · awaiting sign-off
+> **Build 06 — Leaderboard of participating members** · Phase 1 of 5 · signed off
 > [State](0-build.md) · Design → · [All builds](../README.md)
 <!-- /pipeline:nav -->
 
@@ -44,27 +44,27 @@ finished separately and does not hold this build.
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| M1 | `/leaderboard` lists every participating member: anyone who has ever placed a bet or created a prediction, on any prediction, whether it is open, resolved or voided. A member who has done neither does not appear, whatever their balance | Unit test over a fixture of members, players and non-players. The developer runs `/leaderboard` and sees the players they know of, and no one who has only received credits | proposed |
-| M2 | Each member's line shows their credits on hand, the credits they have staked on open predictions (those not yet resolved or voided), and the total of the two | Unit test of the figures. The developer compares their own line with their own `/balance` and `/mybets` | proposed |
-| M3 | Members are ordered by total, highest first, and numbered from 1. Members with equal totals are listed in an order that does not change from one run to the next | Unit test of the order. The developer sees the order on the live list | proposed |
-| M4 | The `/leaderboard` reply is visible only to the member who ran it | The developer runs it and Discord marks the reply "Only you can see this" | proposed |
-| M5 | The private reply carries a button that posts the leaderboard publicly in the same channel. The numbers are worked out again at the moment of the click, not copied from the private reply | The developer clicks the button in an allowed channel and the leaderboard appears publicly. Posts publicly | proposed |
-| M6 | No member named on a public leaderboard post receives a mention notification | A member listed on M5's post confirms no notification arrived | proposed |
-| M7 | `/balances` is removed: its command definition, handler, registration and message. The commands are registered again, so Discord offers `/leaderboard` and no longer offers `/balances` | `npm test` passes. The developer types `/` and sees `/leaderboard` offered and `/balances` gone | proposed |
-| M8 | When no member has ever played, the reply says so instead of showing an empty list | Unit test only: producing it live would mean clearing the live data | proposed |
+| M1 | `/leaderboard` lists every participating member: anyone who has ever placed a bet or created a prediction, on any prediction, whether it is open, resolved or voided. A member who has done neither does not appear, whatever their balance | Unit test over a fixture of members, players and non-players. The developer runs `/leaderboard` and sees the players they know of, and no one who has only received credits | 2026-12-06 |
+| M2 | Each member's line shows their credits on hand, the credits they have staked on open predictions (those not yet resolved or voided), and the total of the two | Unit test of the figures. The developer compares their own line with their own `/balance` and `/mybets` | 2026-12-06 |
+| M3 | Members are ordered by total, highest first, and numbered from 1. Members with equal totals are listed in an order that does not change from one run to the next | Unit test of the order. The developer sees the order on the live list | 2026-12-06 |
+| M4 | The `/leaderboard` reply is visible only to the member who ran it | The developer runs it and Discord marks the reply "Only you can see this" | 2026-12-06 |
+| M5 | The private reply carries a button that posts the leaderboard publicly in the same channel. The numbers are worked out again at the moment of the click, not copied from the private reply | The developer clicks the button in an allowed channel and the leaderboard appears publicly. Posts publicly | 2026-12-06 |
+| M6 | No member named on a public leaderboard post receives a mention notification | A member listed on M5's post confirms no notification arrived | 2026-12-06 |
+| M7 | `/balances` is removed: its command definition, handler, registration and message. The commands are registered again, so Discord offers `/leaderboard` and no longer offers `/balances` | `npm test` passes. The developer types `/` and sees `/leaderboard` offered and `/balances` gone | 2026-12-06 |
+| M8 | When no member has ever played, the reply says so instead of showing an empty list | Unit test only: producing it live would mean clearing the live data | 2026-12-06 |
 
 ### Should have
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| S1 | Members with equal totals share a position, and the next position skips accordingly: 1, 2, 2, 4 | Unit test with tied totals | proposed |
-| S2 | A member who has left the Discord server does not appear on the leaderboard | Unit test with server membership supplied. Live, if the developer knows of a past player who has left | proposed |
+| S1 | Members with equal totals share a position, and the next position skips accordingly: 1, 2, 2, 4 | Unit test with tied totals | 2026-12-06 |
+| S2 | A member who has left the Discord server does not appear on the leaderboard | Unit test with server membership supplied. Live, if the developer knows of a past player who has left | 2026-12-06 |
 
 ### Could have
 
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
-| C1 | On the private reply, the line of the member who ran it is marked as theirs | Unit test. The developer sees their own line marked | proposed |
+| C1 | On the private reply, the line of the member who ran it is marked as theirs | Unit test. The developer sees their own line marked | 2026-12-06 |
 
 ### Won't have — in this build
 
@@ -111,3 +111,4 @@ All on 2026-12-06, by the developer:
 ## Edit log
 
 - **2026-12-06** — drafted from the developer's answers: M1-M8, S1-S2, C1, W1-W8, R1-R8.
+- **2026-12-06** — developer agreed M1-M8, S1-S2, C1 as drafted, W1-W8 included.
