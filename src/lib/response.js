@@ -26,3 +26,13 @@ export const modal = (custom_id, title, components) => ({
   type: InteractionResponseType.MODAL,
   data: { custom_id, title, components },
 });
+
+// A public reply that shows member mentions as names without notifying anyone.
+export const publicWithoutPings = (content, components) => ({
+  type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+  data: {
+    content,
+    allowed_mentions: { parse: [] },
+    ...(components ? { components } : {}),
+  },
+});

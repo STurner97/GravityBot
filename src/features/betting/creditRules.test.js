@@ -27,10 +27,6 @@ test('isDonateAmount accepts only the amounts the buttons offer', () => {
   for (const amount of [25, 0, -1, NaN, 1.5, '50', undefined]) assert.equal(isDonateAmount(amount), false);
 });
 
-test('the /balances description names the starting balance (C1)', () => {
-  assert.ok(commandNamed('balances').description.includes(String(STARTING_BALANCE)));
-});
-
 test('the /beg description names the beg limit', () => {
   assert.ok(commandNamed('beg').description.includes(String(BEG_BALANCE_LIMIT)));
 });

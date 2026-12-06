@@ -19,14 +19,25 @@ export async function getUserBalance(userId) {
 }
 
 /**
- * Get all balances excluding default
+ * Everything the leaderboard needs, read in one snapshot so the three reads agree.
+ * Sums come back from pg as strings (bigint), so they are converted here.
  */
-export async function getAllBalances() {
-    const result = await query(
-        'SELECT user_id, balance FROM users WHERE balance <> $1 ORDER BY balance DESC',
-        [STARTING_BALANCE]
-    );
-    return result.rows;
+export async function getLeaderboardData() {
+    return withTransaction(async (client) => {
+        await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+        const balances = await client.query('SELECT user_id, balance FROM users');
+        const stakes = await client.query(
+            `SELECT b.user_id, p.resolved, SUM(b.amount) AS amount
+             FROM bets b JOIN predictions p ON p.id = b.prediction_id
+             GROUP BY b.user_id, p.resolved`
+        );
+        const creators = await client.query('SELECT DISTINCT creator_id FROM predictions');
+        return {
+            balances: balances.rows,
+            stakes: stakes.rows.map(row => ({ ...row, amount: Number(row.amount) })),
+            creators: creators.rows.map(row => row.creator_id),
+        };
+    });
 }
 
 /**

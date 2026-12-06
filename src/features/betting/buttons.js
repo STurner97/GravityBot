@@ -1,11 +1,12 @@
 import { getPrediction, donateCredits } from '../../../betting.js';
 import { messageText } from '../../lib/messages/index.js';
-import { ephemeral, public_, updateMessage } from '../../lib/response.js';
+import { ephemeral, public_, publicWithoutPings, updateMessage } from '../../lib/response.js';
 import { decode } from '../../lib/customId.js';
 import { bettingErrorReply } from './bettingErrorReply.js';
 import { isDonateAmount } from './creditRules.js';
 import { buildBetModal } from './buildModals.js';
 import { loadPredictionsPage } from './loadPredictionsPage.js';
+import { loadLeaderboard } from './loadLeaderboard.js';
 
 export async function handleDonateButton(interaction) {
   const { data, userId: donorId } = interaction;
@@ -50,4 +51,10 @@ export async function handlePredictionsPageButton(interaction) {
   const { parts } = decode(data.custom_id);
   const { content, components } = await loadPredictionsPage(userId, parseInt(parts[0], 10), 'pagePredictions');
   return updateMessage(content, components);
+}
+
+// No viewer, so the public post has no "you" marker; the numbers are worked out again here.
+export async function handleLeaderboardShareButton(interaction) {
+  const { content } = await loadLeaderboard({ viewerId: null, action: 'shareLeaderboard', userId: interaction.userId });
+  return publicWithoutPings(content);
 }

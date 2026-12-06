@@ -1,7 +1,7 @@
 import { registerCommand, registerModal, registerButton } from '../../interactions/registry.js';
 import {
   handleBalance,
-  handleBalances,
+  handleLeaderboard,
   handlePredict,
   handleBet,
   handlePredictions,
@@ -18,11 +18,17 @@ import {
 import { handleResolveModal } from './resolveModal.js';
 import { isAdmin } from '../../lib/auth.js';
 import { getPrediction, resolvePrediction } from '../../../betting.js';
-import { handleBetButton, handleDonateButton, handlePredictionsPageButton } from './buttons.js';
+import {
+  handleBetButton,
+  handleDonateButton,
+  handlePredictionsPageButton,
+  handleLeaderboardShareButton,
+} from './buttons.js';
 import { PREDICTIONS_PAGE_NAMESPACE } from './predictionsList.js';
+import { LEADERBOARD_SHARE_NAMESPACE } from './leaderboard.js';
 
 registerCommand('balance',        handleBalance);
-registerCommand('balances',       handleBalances);
+registerCommand('leaderboard',    handleLeaderboard);
 registerCommand('predict',        handlePredict);
 registerCommand('bet',            handleBet);
 registerCommand('predictions',    handlePredictions);
@@ -40,3 +46,4 @@ registerModal('resolve_modal', (interaction) =>
 registerButton('bet',    handleBetButton);
 registerButton('donate', handleDonateButton);
 registerButton(PREDICTIONS_PAGE_NAMESPACE, handlePredictionsPageButton);
+registerButton(LEADERBOARD_SHARE_NAMESPACE, handleLeaderboardShareButton);

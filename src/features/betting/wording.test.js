@@ -19,22 +19,20 @@ test('/balance with a badly formed user', () => {
   assert.equal(text('balance.invalidUser'), '❌ Invalid user format. Please tag a user or use "_all".');
 });
 
-test('/balances lists every balance', () => {
-  const items = [{ userId: '1', balance: 50 }, { userId: '2', balance: 1200 }];
-  assert.equal(
-    text('balances', { items }),
-    '💰 **All Balances:**\n\n<@1>: **50** credits\n<@2>: **1200** credits\n'
-  );
+test('/leaderboard pieces', () => {
+  assert.equal(text('leaderboard.header'), '🏆 **Leaderboard** · total (on hand + in open bets)\n\n');
+  assert.equal(text('leaderboard.empty'), '🏆 Nobody has placed a bet or made a prediction yet.');
+  assert.equal(text('leaderboard.viewerMarker'), ' ← you');
+  assert.equal(text('leaderboard.cutMarker'), '…and more');
+  assert.equal(text('leaderboard.shareButton'), 'Share in channel');
 });
 
-test('/balances when nobody has a balance row', () => {
+test('a /leaderboard line', () => {
+  const line = { position: 2, userId: '42', total: 700, onHand: 400, staked: 300, viewerMarker: '' };
+  assert.equal(text('leaderboard.item', line), '**2.** <@42> **700** (400 + 300)');
   assert.equal(
-    text('balances', { items: [], startingBalance: 1000 }),
-    '💰 Everyone has the default balance (1000 credits).'
-  );
-  assert.equal(
-    text('balances', { items: [], startingBalance: 250 }),
-    '💰 Everyone has the default balance (250 credits).'
+    text('leaderboard.item', { ...line, viewerMarker: text('leaderboard.viewerMarker') }),
+    '**2.** <@42> **700** (400 + 300) ← you'
   );
 });
 

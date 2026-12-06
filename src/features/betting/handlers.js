@@ -4,13 +4,12 @@ import {
 } from 'discord-interactions';
 import {
   getUserBalance,
-  getAllBalances,
   getPrediction,
   getUserBets,
   changeBalance,
   voidPrediction,
 } from '../../../betting.js';
-import { STARTING_BALANCE, BEG_BALANCE_LIMIT, DONATE_AMOUNTS } from './creditRules.js';
+import { BEG_BALANCE_LIMIT, DONATE_AMOUNTS } from './creditRules.js';
 import { ephemeral, public_ } from '../../lib/response.js';
 import { messageText } from '../../lib/messages/index.js';
 import { isAdmin } from '../../lib/auth.js';
@@ -18,6 +17,8 @@ import { encode } from '../../lib/customId.js';
 import { bettingErrorReply } from './bettingErrorReply.js';
 import { buildPredictModal, buildBetModal, buildResolveModal } from './buildModals.js';
 import { loadPredictionsPage } from './loadPredictionsPage.js';
+import { loadLeaderboard } from './loadLeaderboard.js';
+import { buildShareRow } from './leaderboard.js';
 
 export async function handleBalance(interaction) {
   const { data, userId } = interaction;
@@ -37,11 +38,9 @@ export async function handleBalance(interaction) {
   return ephemeral(messageText('balance.own', { balance }));
 }
 
-export async function handleBalances(interaction) {
-  const balances = await getAllBalances();
-
-  const items = balances.map(row => ({ userId: row.user_id, balance: row.balance }));
-  return ephemeral(messageText('balances', { items, startingBalance: STARTING_BALANCE }));
+export async function handleLeaderboard(interaction) {
+  const { content } = await loadLeaderboard({ viewerId: interaction.userId, action: 'leaderboard' });
+  return ephemeral(content, [buildShareRow(messageText)]);
 }
 
 export function handlePredict() {

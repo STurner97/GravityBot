@@ -17,16 +17,16 @@
     },
     "invalidUser": "❌ Invalid user format. Please tag a user or use \"_all\"."
   },
-  "balances": {
-    "header": ["💰 **All Balances:**", "", ""],
+  "leaderboard": {
+    "header": ["🏆 **Leaderboard** · total (on hand + in open bets)", "", ""],
     "item": {
-      "uses": "{userId} {balance}",
-      "text": ["<@{userId}>: **{balance}** Credit(s)", ""]
+      "uses": "{position} {userId} {total} {onHand} {staked} {viewerMarker}",
+      "text": "**{position}.** <@{userId}> **{total}** ({onHand} + {staked}){viewerMarker}"
     },
-    "empty": {
-      "uses": "{startingBalance}",
-      "text": "💰 Everyone has the default balance ({startingBalance} credits)."
-    }
+    "viewerMarker": " ← you",
+    "empty": "🏆 Nobody has placed a bet or made a prediction yet.",
+    "cutMarker": "…and more",
+    "shareButton": "Share in channel"
   },
   "denied": {
     "admin": "❌ You do not have permission to use this command.",
