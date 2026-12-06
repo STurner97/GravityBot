@@ -12,7 +12,7 @@ prose below the fence, not the table.
 | [Build 03 — Pinboard, debug and channel-denial messages from the template file](03-remaining-wording/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 04 — Admin re-checks and taking pins down](04-admin-checks-and-unpin/0-build.md) | 5-publish | signed off | — | build complete |
 | [Build 05 — Message values in one place](05-settings-in-one-place/0-build.md) | 5-publish | awaiting sign-off | — | The developer confirms install rows 1-2 (or waives them), then signs off 5-publish |
-| [Build 06 — Leaderboard of participating members](06-leaderboard/0-build.md) | 2-design | awaiting sign-off | — | The developer answers O1-O4 and reviews push-back P1, the feature plan and version 1.5.0-alpha |
+| [Build 06 — Leaderboard of participating members](06-leaderboard/0-build.md) | 2-design | awaiting sign-off | — | The developer approves the design: F1 alone, compact wording, version 1.5.0-alpha |
 
 **By phase**
 

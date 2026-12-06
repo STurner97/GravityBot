@@ -58,7 +58,6 @@ finished separately and does not hold this build.
 | # | Requirement | Accepted by | Agreed |
 |---|---|---|---|
 | S1 | Members with equal totals share a position, and the next position skips accordingly: 1, 2, 2, 4 | Unit test with tied totals | 2026-12-06 |
-| S2 | A member who has left the Discord server does not appear on the leaderboard | Unit test with server membership supplied. Live, if the developer knows of a past player who has left | 2026-12-06 |
 
 ### Could have
 
@@ -70,7 +69,7 @@ finished separately and does not hold this build.
 
 | # | Deferred | Where it goes |
 |---|---|---|
-| W1 | Paging, or a top-N cut-off, for a leaderboard longer than one Discord message. Under 20 members have ever played; one message holds about 30 to 40 lines | A later build, when participants approach the limit R6 finds |
+| W1 | Paging, or a top-N cut-off, for a leaderboard longer than one Discord message. Under 20 members have ever played; one message holds about 35 lines, or 26 at the longest possible (amended 2026-12-06) | A later build, when participants approach 26 |
 | W2 | Sharing the exact snapshot the member saw privately | Dropped: the developer chose fresh numbers at the click (M5) |
 | W3 | A `public` option on the command | Dropped: the button is the way to share (M5) |
 | W4 | Profit and loss, win rates, or standings over time | Not planned |
@@ -78,6 +77,8 @@ finished separately and does not hold this build.
 | W6 | Build 05's W3 (older admin denials logged through `denyNonAdmin`), W4 and W8 (forcepin and donate handlers made testable), and W5 (forcepin posting a second copy of a pin) | Build 07, small, as build 05's review planned it for 06 |
 | W7 | Build 05's W9: three build-03 betting checks never run live (Next across a resolve, no winners, no refunds) | Unchanged: run when a build next changes resolve or void. This build only reads bets |
 | W8 | One combined figure without the split, or a list of each open bet under each member | Dropped: the developer chose on-hand, in open bets, and total (M2) |
+| W9 | Hiding members who have left the Discord server (formerly S2). It needs a member lookup on every use, and either a Developer Portal setting or a request per participant | A later build, not yet scheduled |
+| W10 | Stopping the bot's other public replies (`/balance @user`, donations, bets placed, resolve and void announcements) from pinging the members they name | Dropped: those pings are wanted |
 
 ## Decisions taken in this phase
 
@@ -89,9 +90,8 @@ All on 2026-12-06, by the developer:
   example "700 — 400 on hand, 300 in open bets". Not one combined number, not a list of bets.
 - **`/leaderboard` replaces `/balances`.** There is one list of everyone's credits, not two.
 - **Private first, shared by a button.** The share works the numbers out again at the click.
-- **Ties share a position** and **members who left are hidden**, both as Shoulds: the build
-  ships without them if they cost too much. Hiding members who left needs a membership lookup
-  the bot does not make today, and is the least certain piece.
+- **Ties share a position**, as a Should: the build ships without it if it costs too much.
+  Hiding members who left was a Should too, and moved to W9 in design.
 - **Under 20 members have ever played**, so one message is enough and paging is W1.
 - **None of build 05's waiting items come into this build.** They stay together as build 07.
 
@@ -112,3 +112,5 @@ All on 2026-12-06, by the developer:
 
 - **2026-12-06** — drafted from the developer's answers: M1-M8, S1-S2, C1, W1-W8, R1-R8.
 - **2026-12-06** — developer agreed M1-M8, S1-S2, C1 as drafted, W1-W8 included.
+- **2026-12-06** — design: S2 moved to W9 (developer dropped it, O1); W1 was "about 30 to
+  40 lines", now 35/26 measured with compact wording (P1, O3); W10 added (O4).

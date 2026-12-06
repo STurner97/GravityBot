@@ -16,10 +16,10 @@ evidence (E1–E18, at the end of this document).
 | R2 | **Yes.** Resolve and void both set `resolved = TRUE`, so "open" is exactly `resolved = FALSE`, and voided stakes, already refunded, drop out. No bet can point at a missing prediction: the foreign key has been there since the first commit | E1, E2 |
 | R3 | **Mostly settled; one part is checked live.** `CHANNEL_MESSAGE_WITH_SOURCE` is a valid answer to a button, and a response without the `EPHEMERAL` flag is public. Only the member who ran the command sees an ephemeral reply, so only they can click its button. The bot already turns a click on the private `/predictions` list into a public `bet.placed` post, through a modal. Discord's documents do not say what appears above a public message made from a button on a private one. That is the riskiest seam, so it is F1's first check (MC3) | E5, E15, E16 |
 | R4 | **Yes.** Interaction responses parse user mentions by default, which is why public replies ping today. `"parse": []` suppresses every mention; the mention stays in the text and Discord draws it as a name. No reply the bot sends sets `allowed_mentions` | E5, E10, E18 |
-| R5 | **Two ways; one is recommended (O1).** *Get Guild Member*, once per participant, needs no setting but is up to 20 requests per use. *List Guild Members* is one request for up to 1000 members but needs the Server Members privileged intent switched on in the Developer Portal. Switching it on does not affect the pinboard worker, which does not ask for it. Every interaction in a server carries `guild_id`. A round trip to Discord takes about 80 ms from the developer's machine, so one list request plus the database reads sits well inside the 3-second limit, and `/leaderboard` does not defer. Each use logs its time, so MC7 confirms this on Heroku | E5, E6, E7, E9 |
-| R6 | **W1's figure does not hold.** With the wording the requirements gave as an example, a typical line is 82 characters and the longest possible 101, so 24 or 19 lines fit in 2000. A compact wording fits 35 or 26. See push-back P1. Discord rejects a reply over the limit outright (build 01), so the builder never sends one: it drops whole lines that do not fit and ends with a cut marker | E13, E14 |
+| R5 | **Two ways, each with a cost, so S2 moved to W9.** *Get Guild Member*, once per participant, needs no setting but is up to 20 requests per use. *List Guild Members* is one request for up to 1000 members but needs the Server Members privileged intent switched on in the Developer Portal. Switching it on does not affect the pinboard worker, which does not ask for it. Every interaction in a server carries `guild_id`. A round trip to Discord takes about 80 ms from the developer's machine. The developer dropped S2 for now (O1), so the build makes no Discord request of its own: one database read per use, well inside the 3-second limit, and `/leaderboard` does not defer. Each use logs its time, so MC6 confirms this on Heroku | E5, E6, E7, E9 |
+| R6 | **W1's figure does not hold.** With the wording the requirements gave as an example, a typical line is 82 characters and the longest possible 101, so 24 or 19 lines fit in 2000. A compact wording fits 35 or 26, and the developer chose it (P1). Discord rejects a reply over the limit outright (build 01), so the builder never sends one: it drops whole lines that do not fit and ends with a cut marker | E13, E14 |
 | R7 | **`/balances` touches nine places.** Its catalog entry cannot stay behind: without it, both `messages.json` and the reference fixture report `balances` as "not a message the bot uses", and `npm test` fails. So the message leaves all three files in one commit, with its two wording tests and build 05's C1 test of its description. Registering is as in build 05: after the push, the developer runs `npm run register` in a Heroku one-off console. The README names `/balances` three times; review rewrites those lines | E11, E12 |
-| R8 | **Yes, servers only.** `integration_types: [0]` (installed to the server) and `contexts: [0]` (in a server). The private-channel context matters only for user installs, and the router already refuses DMs. With the command offered only in the server, every use carries the `guild_id` that S2 needs | E8 |
+| R8 | **Yes, servers only.** `integration_types: [0]` (installed to the server) and `contexts: [0]` (in a server). The private-channel context matters only for user installs, and the router already refuses DMs, so Discord stops offering `/leaderboard` where it could only be refused | E8 |
 
 ## Part 2 — The design
 
@@ -28,8 +28,7 @@ evidence (E1–E18, at the end of this document).
 A member types `/leaderboard` in an allowed channel. The bot replies privately with everyone who
 has ever placed a bet or created a prediction, ranked by their total: credits on hand plus
 credits staked on predictions still open. Each line shows the total and both parts. Equal totals
-share a position, and the member's own line is marked. Members who have left the server are
-left out.
+share a position, and the member's own line is marked.
 
 Under the list is a **Share in channel** button. Clicking it works the standings out again and
 posts them publicly in the same channel. The names in the post notify no one. Each click posts
@@ -40,8 +39,8 @@ once more; the button stays on the private reply.
 ### Technical integration / back end
 
 **Stack: unchanged, and binding.** Node.js with ES modules, Express, PostgreSQL through `pg`,
-and `discord-interactions` for its constants. No new dependency. The member list is fetched with
-the existing `DiscordRequest` in `utils.js`.
+and `discord-interactions` for its constants. No new dependency, and no Discord request beyond
+the interaction response.
 
 **Pattern: the feature-module shape `/predictions` already uses.** Pure functions hold every
 rule and are unit tested (`predictionsList.js`). A thin adapter fetches, builds and logs
@@ -51,12 +50,10 @@ rule and are unit tested (`predictionsList.js`). A thin adapter fetches, builds 
 |---|---|---|---|
 | `getLeaderboardData` | `betting.js` | Adapter, SQL | In one `REPEATABLE READ` transaction: every balance, stake sums per member split by `resolved`, and the distinct creator ids. Converts the sums to numbers. Holds no rules |
 | `buildStandings` | `src/features/betting/leaderboard.js` | Pure | M1 and M2: who participates, credits on hand (the starting balance when there is no row), credits in open bets, and the total |
-| `rankStandings` | `leaderboard.js` | Pure | S2's filter (a set of member ids, or `null` to show everyone), M3's order, S1's shared positions |
+| `rankStandings` | `leaderboard.js` | Pure | M3's order and S1's shared positions |
 | `buildLeaderboardMessage` | `leaderboard.js` | Pure | The text: header and lines, C1's marker on the viewer's line, M8's empty text. It fits 2000 characters by whole lines and returns `{ content, cut }` |
 | `buildShareRow` | `leaderboard.js` | Pure | The share button's row, with custom id `leaderboard_share` |
-| `collectPages` | `src/lib/guildMembers.js` | Pure | Asks for pages of 1000 until one comes back short. Takes the page fetcher as an argument |
-| `fetchGuildMemberIds` | `src/lib/guildMembers.js` | Adapter, Discord | `GET guilds/{guild}/members?limit=1000&after=…` through `collectPages`; returns a set of ids |
-| `loadLeaderboard` | `src/features/betting/loadLeaderboard.js` | Adapter | Reads the data and the member ids, builds the message and logs one structured line. If the member lookup fails, it shows every participant and logs the error (O2) |
+| `loadLeaderboard` | `src/features/betting/loadLeaderboard.js` | Adapter | Reads the data, builds the message and logs one structured line. Shared by the command and the button |
 | `handleLeaderboard` | `handlers.js` | Handler | `ephemeral(content, [shareRow])`, with the viewer marked |
 | `handleLeaderboardShareButton` | `buttons.js` | Handler | `publicWithoutPings(content)`, with no viewer, so no marker |
 | `publicWithoutPings` | `src/lib/response.js` | Response shape | Type 4, no flags, `allowed_mentions: { parse: [] }` |
@@ -78,22 +75,21 @@ goes on.
 
 The two paths through the router, which is unchanged:
 
-1. `/leaderboard` → `handleLeaderboard` → `loadLeaderboard({ guildId, viewerId })` → private
+1. `/leaderboard` → `handleLeaderboard` → `loadLeaderboard({ viewerId })` → private
    reply with the share row.
 2. The share click → the router's channel check → `handleLeaderboardShareButton` →
-   `loadLeaderboard({ guildId, viewerId: null })` → public post without pings.
+   `loadLeaderboard({ viewerId: null })` → public post without pings.
 
 Each use logs, for example:
-`[Betting] userId=… action=leaderboard participants=12 listed=11 hidden=1 cut=false ms=140`,
-with `action=shareLeaderboard` for the click. A failed member lookup logs
-`console.error('[Betting] guildId=… action=leaderboardMembers failed, showing everyone', err)`.
+`[Betting] userId=… action=leaderboard participants=12 cut=false ms=40`, with
+`action=shareLeaderboard` for the click.
 
 ### User interface / front end
 
 The command, in `commands.js`: `leaderboard`, described as "Rank everyone who has played by
 credits, open bets included", with `integration_types: [0]` and `contexts: [0]`.
 
-The proposed wording, in `messages.json`, depends on P1. With the recommended compact lines:
+The wording, in `messages.json`, uses the compact lines the developer chose (P1):
 
 | Message | Text |
 |---|---|
@@ -116,9 +112,8 @@ The private reply would read:
                                    [ Share in channel ]
 ```
 
-The public post is the same list, without the marker and without the button. If the developer
-keeps the longer wording instead, the item reads
-`**{position}.** <@{userId}> — **{total}** ({onHand} on hand, {staked} in open bets)`.
+The public post is the same list, without the marker and without the button. The developer can
+reword any of it in `messages.json` later, as with every message.
 
 ### Data
 
@@ -139,26 +134,24 @@ Nothing new is stored, no table changes and nothing is migrated. The build only 
 | M7 | Everything in *What this build retires*, then `npm run register` |
 | M8 | `buildLeaderboardMessage` returns `leaderboard.empty` when nobody is listed |
 | S1 | `rankStandings` gives equal totals the same position and skips the next: 1, 2, 2, 4 |
-| S2 | `fetchGuildMemberIds` and `rankStandings`'s member filter |
 | C1 | `buildLeaderboardMessage` adds `leaderboard.viewerMarker` to the viewer's line on the private reply only |
 
 ### Feature plan
 
 | Feature | Requirements | Tests first | Accepted by |
 |---|---|---|---|
-| F1 — The leaderboard, private and shared | M1–M8, S1, C1 | `leaderboard.test.js`: `buildStandings` leaves out a member who only received credits, and keeps a bettor whose only prediction is resolved, with 0 staked. It keeps a creator, does not count voided stakes, uses the starting balance when there is no row, and sums stakes over several open predictions. `rankStandings` orders by total, keeps equal totals in user-id order, and numbers 1, 2, 2, 4; `null` members shows everyone. `buildLeaderboardMessage` gives the empty text, marks only the viewer's line and none when there is no viewer, fits 20 longest-possible lines uncut, and cuts 40 at a whole line with the marker, under 2000. `response.test.js`: `publicWithoutPings` has `parse: []` and no ephemeral flag. `commands.test.js`: `leaderboard` is defined for servers only, and `balances` is not defined. `wording.test.js`: every leaderboard message, with the `balances` tests removed | The developer pushes and runs `npm run register` in a Heroku one-off console. Then MC1 to MC5 |
-| F2 — Members who left are hidden | S2 | `guildMembers.test.js`: `collectPages` stops on a short page; after exactly 1000 it asks again from the highest id; an empty server gives an empty set. `leaderboard.test.js`: `rankStandings` with a member set hides the others and numbers the rest from 1 | The developer switches on the Server Members intent (O1), then pushes. MC6 and MC7 |
+| F1 — The leaderboard, private and shared | M1–M8, S1, C1 | `leaderboard.test.js`: `buildStandings` leaves out a member who only received credits, and keeps a bettor whose only prediction is resolved, with 0 staked. It keeps a creator, does not count voided stakes, uses the starting balance when there is no row, and sums stakes over several open predictions. `rankStandings` orders by total, keeps equal totals in user-id order, and numbers 1, 2, 2, 4. `buildLeaderboardMessage` gives the empty text, marks only the viewer's line and none when there is no viewer, fits 20 longest-possible lines uncut, and cuts 40 at a whole line with the marker, under 2000. `response.test.js`: `publicWithoutPings` has `parse: []` and no ephemeral flag. `commands.test.js`: `leaderboard` is defined for servers only, and `balances` is not defined. `wording.test.js`: every leaderboard message, with the `balances` tests removed | The developer pushes and runs `npm run register` in a Heroku one-off console. Then MC1 to MC6 |
 
-F1 comes first because its seam is the least certain: a click on a private reply that posts
-publicly, the mention suppression, and the new registration. All three can only be proven in
-Discord. Ties and the viewer marker ride along because they are lines in functions F1 writes
-anyway. F2 is the second external seam, and it is a Should: if it costs too much, the build ships
-after F1.
+One feature is enough now that S2 is deferred. Its seam is the least certain part of the
+build: a click on a private reply that posts publicly, the mention suppression, and the new
+registration. All three can only be proven in Discord, so they are the first things the
+developer checks. Ties and the viewer marker ride along because they are lines in functions F1
+writes anyway.
 
 ### Manual checks
 
-The adapters hold no rules: `getLeaderboardData` (SQL), `fetchGuildMemberIds` (HTTP), the two
-handlers, and the response shape as Discord shows it. They are checked by hand:
+The adapters hold no rules: `getLeaderboardData` (SQL), `loadLeaderboard`, the two handlers, and
+the response shape as Discord shows it. They are checked by hand:
 
 | # | Check | Covers |
 |---|---|---|
@@ -167,8 +160,7 @@ handlers, and the response shape as Discord shows it. They are checked by hand:
 | MC3 | The share click posts the list publicly in the same channel, without the marker. Record what Discord shows above the post | M5, R3 |
 | MC4 | A member named on the shared post confirms that no notification arrived | M6 |
 | MC5 | The developer runs two read-only queries with `/debug sql`. First, `SELECT COUNT(*) FROM (SELECT user_id FROM bets UNION SELECT creator_id FROM predictions) p`, which equals the number of lines on the leaderboard. Second, the same subquery left-joined to `users`, counting rows with no `users` row, which is expected to be 0 | M1, R1 |
-| MC6 | With the intent switched on and F2 pushed, `/leaderboard` still answers. The Heroku log line shows `hidden=`. If a past player has left the server, they are not listed | S2 |
-| MC7 | In the Heroku log, `ms=` stays well below 3000 for both actions | R5 |
+| MC6 | In the Heroku log, `ms=` stays well below 3000 for both actions | R5 |
 
 ### What this build retires
 
@@ -204,13 +196,16 @@ members have played, so a few more players would start cutting the list. Three w
   render and was not researched.
 
 Either way, the reply is never too long to send: it drops whole lines and ends with the cut
-marker, and the log line says `cut=true`. No priority changes. W1's text is amended to the
-measured figure for the chosen wording, and the developer re-agrees it.
+marker, and the log line says `cut=true`. No priority changes.
+
+**Decided 2026-12-06:** compact lines (O3). W1 is amended to 35 lines, or 26 at the longest.
 
 ## Edit log
 
 - **2026-12-06** — research R1-R8, E1-E18; design, F1-F2, MC1-MC7; push-back P1; O1-O4 to
   developer; version 1.5.0-alpha proposed.
+- **2026-12-06** — O1-O4 answered: S2 dropped to W9, so F2, member lookup, MC6 (S2) gone;
+  compact wording kept (P1); other pings intended (W10).
 
 ## Evidence
 
