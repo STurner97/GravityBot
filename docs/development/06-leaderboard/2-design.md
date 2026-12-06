@@ -1,7 +1,7 @@
 # Build 06 — Phase 2: Design
 
 <!-- pipeline:nav -->
-> **Build 06 — Leaderboard of participating members** · Phase 2 of 5 · awaiting sign-off
+> **Build 06 — Leaderboard of participating members** · Phase 2 of 5 · signed off
 > [← Requirements](1-requirements.md) · [State](0-build.md) · Development → · [All builds](../README.md)
 <!-- /pipeline:nav -->
 
