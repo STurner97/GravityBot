@@ -1,14 +1,16 @@
 ---
 build: 06-leaderboard
-phase: 1-requirements
-status: signed-off
+phase: 2-design
+status: awaiting-signoff
 size: standard
 format: 2
 signed_off: 1-requirements
 signed_off_by: 1-requirements=Ferby
 blocked_on: 
-gate: developer agrees the MoSCoW list, Won't-have included
-next: advance to 2-design
+version: 1.5.0-alpha
+stage: alpha
+gate: developer approves the design and feature plan, including any revised MoSCoW
+next: The developer answers O1-O4 and reviews push-back P1, the feature plan and version 1.5.0-alpha
 updated: 2026-12-06
 ---
 
@@ -32,11 +34,17 @@ work build 05 planned for 06; that work is now build 07 (W6).
 ## What changed during the build
 
 - **2026-12-06** — leaderboard takes number 06; planned forcepin/admin build moves to 07 (W6).
+- **2026-12-06** — design drafted: F1-F2, push-back P1, O1-O4, version 1.5.0-alpha
+  ([2-design.md](2-design.md)).
 
 ## Open questions
 
 | # | Question | Status |
 |---|---|---|
+| O1 | S2's member lookup: one *List Guild Members* request, after the developer switches on the Server Members intent in the Developer Portal (recommended), or one *Get Guild Member* request per participant, with no setting? See [2-design.md](2-design.md) R5 | Open |
+| O2 | When the member lookup fails, show every participant and log the error (recommended), or reply with an error? | Open |
+| O3 | Push-back P1: compact lines with the legend in the header (recommended), or the longer wording with W1's threshold at about 20 lines? | Open |
+| O4 | Research found that other public replies (`/balance @user`, donations, bets placed, resolve and void announcements) ping the members they name (E10, E18). Record it as a Won't-have with a destination, or leave it as intended? | Open |
 
 ## Notes for whoever picks this up
 
